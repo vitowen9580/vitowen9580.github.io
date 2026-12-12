@@ -98,18 +98,33 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   <div class="timeline-item"><div class="date">Dec. 2015 – Apr. 2019</div><div><p class="item-title">R&amp;D Electronics Engineer</p><p class="item-subtitle">LITE-ON Technology Corporation, Taipei, Taiwan</p><p>Designed and developed automated inspection equipment, specializing in analog circuit design, PCB layout, electrical control systems, mechatronics integration, and multi-axis motion control.</p></div></div>
 </div></section>
 <section id="publications"><h2>Publications</h2><h3>International Journal Articles</h3><div class="paper-list">
+  
+  
   <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge REAL paper figure"><img src="./images/real_architecture.png" alt="REAL architecture figure" onerror="this.style.opacity='.25'"></div>
+      <div class="paper-media screw-wipe-media" aria-label="Single screw sample showing input, restored result, and anomaly score map">
+      <p class="screw-wipe-label" id="screwStageLabel">Input</p>
+      <div class="screw-wipe-gallery" id="screwGallery" data-images="./image/1.png,./image/2.png,./image/3.png" role="button" tabindex="0" aria-label="Enlarge screw research result">
+        <img class="wipe-current" src="./image/1.png" alt="Input screw image">
+        <div class="wipe-next"><img src="./image/2.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+    </div>
+    
+    <!-- <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge REAL paper figure"><img src="./images/real_architecture.png" alt="REAL architecture figure" onerror="this.style.opacity='.25'"></div> -->
     <div class="paper-content"><p class="paper-title">REAL: Representation-adaptive degradation localization for reliable perception under diverse weather conditions</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Neurocomputing, 2026, p. 135156. SCIE Q1.</p><div class="paper-links"><a href="#" aria-label="REAL paper link">Paper</a></div></div>
   </article>
+  
   <article class="paper">
     <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge CLEAR paper figure"><img src="./images/clear_architecture.png" alt="CLEAR architecture figure" onerror="this.style.opacity='.25'"></div>
     <div class="paper-content"><p class="paper-title">CLEAR: Closed-loop error-aware restoration for unpaired all-in-one bad-weather removal</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Expert Systems with Applications, 2026, p. 135071. SCIE Q1.</p><div class="paper-links"><a href="#" aria-label="CLEAR paper link">Paper</a></div></div>
   </article>
+  
   <article class="paper">
     <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge YOLO-CMST paper figure"><img src="./images/yolo_cmst.png" alt="YOLO-CMST paper figure" onerror="this.style.opacity='.25'"></div>
     <div class="paper-content"><p class="paper-title">YOLO-CMST: Towards accurate pineapple flowering induction using YOLO-based models with the Cross Multi-Style Translator</p><p class="authors">Kuang-Yueh Pan, Wan-Ju Lin, <strong>Jian-Wen Chen</strong> (Corresponding Author), and Yi-Hong Lin</p><p class="venue">Computers and Electronics in Agriculture, vol. 235, 2025, p. 110315. SCIE Q1.</p></div>
   </article>
+
+  
   <article class="paper screw-paper">
     <div class="paper-media screw-wipe-media" aria-label="Single screw sample showing input, restored result, and anomaly score map">
       <p class="screw-wipe-label" id="screwStageLabel">Input</p>
@@ -121,6 +136,8 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     </div>
     <div class="paper-content"><p class="paper-title">Promoting Accurate Image Reconstruction via Synthetic Noise for Unsupervised Screw Anomaly Detection and Location</p><p class="authors"><strong>Jian-Wen Chen</strong>, Wan-Ju Lin, Kuan-Ming Li, Dariusz Mrozek, and Che-Lun Hung</p><p class="venue">IEEE Transactions on Instrumentation and Measurement, 2025. SCIE Q1.</p><div class="paper-links"><a href="https://ieeexplore.ieee.org/abstract/document/10912645/">Paper</a><a href="https://github.com/vitowen9580/ScrewNet">Code</a></div></div>
   </article>
+
+  
 </div>
 <h3>Conference Papers</h3><div class="paper-list">
   <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/edge_computing.png" alt="Industrial edge computing system figure"></div><div class="paper-content"><p class="paper-title">Design and Implementation of a Flexible Edge Computing Architecture for a Multi-Application Industrial Inspection System</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2025 IEEE International Conference on High-Performance Computing and Communications (HPCC), 2025, pp. 972–976.</p></div></article>
