@@ -32,6 +32,19 @@ section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;f
 .paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.paper-links a{border:1px solid #d8e5e0;padding:5px 14px;border-radius:7px;color:#397c6c;font-size:13px}.paper-links a:hover{background:#f1f8f5;text-decoration:none}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small-card{border:1px solid var(--line);border-radius:13px;padding:15px 17px}.small-card h3{margin:0 0 7px;font-size:16px}.small-card p{color:var(--muted);font-size:14px;margin:0}.note{background:#fbf8fb;border-left:3px solid var(--accent);padding:12px 15px;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+/* Three-image bottom-to-top curtain transition for the screw paper */
+.paper-media.screw-wipe-media{aspect-ratio:1/1;cursor:zoom-in}
+.screw-wipe-gallery{position:absolute;inset:0;overflow:hidden;background:#111;border-radius:9px;cursor:zoom-in}
+.screw-wipe-gallery .wipe-current{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:none!important}
+.screw-wipe-gallery .wipe-next{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.screw-wipe-gallery .wipe-next img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:none!important}
+.screw-wipe-gallery .wipe-line{position:absolute;z-index:2;left:0;top:100%;width:100%;height:2px;background:rgba(255,255,255,.98);box-shadow:0 0 8px rgba(255,255,255,.75);opacity:0;pointer-events:none}
+.screw-wipe-gallery.animating .wipe-next{animation:screwCurtainUp 2.2s ease-in-out forwards}
+.screw-wipe-gallery.animating .wipe-line{opacity:1;animation:screwLineUp 2.2s ease-in-out forwards}
+@keyframes screwCurtainUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes screwLineUp{from{top:100%}to{top:0%}}
+@media(prefers-reduced-motion:reduce){.screw-wipe-gallery.animating .wipe-next,.screw-wipe-gallery.animating .wipe-line{animation-duration:.01ms}}
+
 /* Full-size image lightbox */
 .image-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.90);justify-content:center;align-items:center;padding:30px;cursor:zoom-out}
 .image-lightbox.active{display:flex}.image-lightbox img{max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 10px 50px rgba(0,0,0,.4);cursor:default}
@@ -84,39 +97,45 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 </div></section>
 <section id="publications"><h2>Publications</h2><h3>International Journal Articles</h3><div class="paper-list">
   <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge REAL paper figure"><img src="./image/real_architecture.png" alt="REAL architecture figure" onerror="this.style.opacity='.25'"></div>
+    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge REAL paper figure"><img src="./images/real_architecture.png" alt="REAL architecture figure" onerror="this.style.opacity='.25'"></div>
     <div class="paper-content"><p class="paper-title">REAL: Representation-adaptive degradation localization for reliable perception under diverse weather conditions</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Neurocomputing, 2026, p. 135156. SCIE Q1.</p><div class="paper-links"><a href="#" aria-label="REAL paper link">Paper</a></div></div>
   </article>
   <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge CLEAR paper figure"><img src="./image/clear_architecture.png" alt="CLEAR architecture figure" onerror="this.style.opacity='.25'"></div>
+    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge CLEAR paper figure"><img src="./images/clear_architecture.png" alt="CLEAR architecture figure" onerror="this.style.opacity='.25'"></div>
     <div class="paper-content"><p class="paper-title">CLEAR: Closed-loop error-aware restoration for unpaired all-in-one bad-weather removal</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Expert Systems with Applications, 2026, p. 135071. SCIE Q1.</p><div class="paper-links"><a href="#" aria-label="CLEAR paper link">Paper</a></div></div>
   </article>
   <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge YOLO-CMST paper figure"><img src="./image/yolo_cmst.png" alt="YOLO-CMST paper figure" onerror="this.style.opacity='.25'"></div>
+    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge YOLO-CMST paper figure"><img src="./images/yolo_cmst.png" alt="YOLO-CMST paper figure" onerror="this.style.opacity='.25'"></div>
     <div class="paper-content"><p class="paper-title">YOLO-CMST: Towards accurate pineapple flowering induction using YOLO-based models with the Cross Multi-Style Translator</p><p class="authors">Kuang-Yueh Pan, Wan-Ju Lin, <strong>Jian-Wen Chen</strong> (Corresponding Author), and Yi-Hong Lin</p><p class="venue">Computers and Electronics in Agriculture, vol. 235, 2025, p. 110315. SCIE Q1.</p></div>
   </article>
   <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge screw anomaly detection paper figure"><img src="./image/screw_anomaly.png" alt="Screw anomaly detection and localization research figure"></div>
+    <div class="paper-media screw-wipe-media" role="button" tabindex="0" aria-label="View the three screw anomaly research images in full size" onclick="openScrewLightbox()">
+      <div class="screw-wipe-gallery" id="screwGallery">
+        <img class="wipe-current" src="./image/1.png" alt="Screw anomaly research image 1">
+        <div class="wipe-next"><img src="./image/2.png" alt="Screw anomaly research image 2"></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+    </div>
     <div class="paper-content"><p class="paper-title">Promoting Accurate Image Reconstruction via Synthetic Noise for Unsupervised Screw Anomaly Detection and Location</p><p class="authors"><strong>Jian-Wen Chen</strong>, Wan-Ju Lin, Kuan-Ming Li, Dariusz Mrozek, and Che-Lun Hung</p><p class="venue">IEEE Transactions on Instrumentation and Measurement, 2025. SCIE Q1.</p><div class="paper-links"><a href="#">Paper</a><a href="#">PDF</a></div></div>
   </article>
 </div>
 <h3>Conference Papers</h3><div class="paper-list">
-  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/edge_computing.png" alt="Industrial edge computing system figure"></div><div class="paper-content"><p class="paper-title">Design and Implementation of a Flexible Edge Computing Architecture for a Multi-Application Industrial Inspection System</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2025 IEEE International Conference on High-Performance Computing and Communications (HPCC), 2025, pp. 972–976.</p></div></article>
-  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/tool_wear.png" alt="Tool wear monitoring research figure"></div><div class="paper-content"><p class="paper-title">Towards an Effective Tool Wear Monitoring System with an AI Model Management Platform</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2024 IEEE International Conference on Industrial Informatics (INDIN), 2024.</p></div></article>
-  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/audio_denoising.png" alt="Audio denoising research figure"></div><div class="paper-content"><p class="paper-title">Enhancing Cutting Sound Quality in Tool Wear Monitoring via Hybrid Domain Loss UNet Network</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC), 2024.</p></div></article>
-  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/ensemble_unet.png" alt="Ensemble UNet research figure"></div><div class="paper-content"><p class="paper-title">A Novel End-to-End Ensemble UNet Network Based on Edge Computing for Tool Wear Detection</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, Wan-Ju Lin, and Che-Lun Hung</p><p class="venue">2024 3rd Asia Conference on Algorithms, Computing and Machine Learning, 2024, pp. 403–408.</p></div></article>
-  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/screw_denoising.png" alt="Screw defect denoising research figure"></div><div class="paper-content"><p class="paper-title">A Novel Denoising Autoencoder Method for Surface Defect Detection of Screw Products</p><p class="authors"><strong>Jian-Wen Chen</strong>, Wan-Ju Lin, and Che-Lun Hung</p><p class="venue">Journal of Physics: Conference Series, vol. 2609, no. 1, 2023, p. 012007.</p></div></article>
+  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/edge_computing.png" alt="Industrial edge computing system figure"></div><div class="paper-content"><p class="paper-title">Design and Implementation of a Flexible Edge Computing Architecture for a Multi-Application Industrial Inspection System</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2025 IEEE International Conference on High-Performance Computing and Communications (HPCC), 2025, pp. 972–976.</p></div></article>
+  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/tool_wear.png" alt="Tool wear monitoring research figure"></div><div class="paper-content"><p class="paper-title">Towards an Effective Tool Wear Monitoring System with an AI Model Management Platform</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2024 IEEE International Conference on Industrial Informatics (INDIN), 2024.</p></div></article>
+  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/audio_denoising.png" alt="Audio denoising research figure"></div><div class="paper-content"><p class="paper-title">Enhancing Cutting Sound Quality in Tool Wear Monitoring via Hybrid Domain Loss UNet Network</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, and Che-Lun Hung</p><p class="venue">2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC), 2024.</p></div></article>
+  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/ensemble_unet.png" alt="Ensemble UNet research figure"></div><div class="paper-content"><p class="paper-title">A Novel End-to-End Ensemble UNet Network Based on Edge Computing for Tool Wear Detection</p><p class="authors"><strong>Jian-Wen Chen</strong>, Meng-Shiun Tsai, Wan-Ju Lin, and Che-Lun Hung</p><p class="venue">2024 3rd Asia Conference on Algorithms, Computing and Machine Learning, 2024, pp. 403–408.</p></div></article>
+  <article class="paper"><div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/screw_denoising.png" alt="Screw defect denoising research figure"></div><div class="paper-content"><p class="paper-title">A Novel Denoising Autoencoder Method for Surface Defect Detection of Screw Products</p><p class="authors"><strong>Jian-Wen Chen</strong>, Wan-Ju Lin, and Che-Lun Hung</p><p class="venue">Journal of Physics: Conference Series, vol. 2609, no. 1, 2023, p. 012007.</p></div></article>
 </div><p class="note">Replace the sample image paths and placeholder paper links with your actual figures and publication URLs. Click any figure to view it at full size.</p>
 </section>
 <section id="projects"><h2>Selected Funded Projects</h2><div class="project-grid">
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/ai_manufacturing.gif" alt="Generative AI smart manufacturing demonstration"></div><div class="project-content"><p class="project-meta">Jun. 2025 – May 2027 · National Science and Technology Council</p><p class="project-title">Integration of Edge Computing Modules in the Development of Generative AI Smart Manufacturing Systems</p><p>Role: Research Assistant.</p><p>Developed a noise-robust, edge-deployed multimodal LLM/VLM RAG platform and a conditional diffusion model for cutting data synthesis.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/aiyu_recognition.png" alt="Aiyu fruit maturity recognition system"></div><div class="project-content"><p class="project-meta">Jan. 2024 – Dec. 2025 · Ministry of Agriculture</p><p class="project-title">Development of an Intelligent Identification System for Jelly Fig Fruit Maturity</p><p>Role: Research Assistant.</p><p>Engineered an edge-assisted IoT mobile vision system with decoupled localization and cross-modal fusion for Aiyu fruit grading.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/cnc_edge_ai.png" alt="Embedded AI chip and CNC controller"></div><div class="project-content"><p class="project-meta">Jun. 2022 – May 2026 · National Science and Technology Council</p><p class="project-title">System Design and Development on Integrating an Embedded AI Chip with a 5-axis CNC Controller</p><p>Role: Research Assistant.</p><p>Developed an on-premises AI model management platform on NPU-based CNC controllers for model training and deployment.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/pineapple_spraying.png" alt="Pineapple intelligent spraying system"></div><div class="project-content"><p class="project-meta">Jan. 2022 – Dec. 2022 · Ministry of Agriculture</p><p class="project-title">Research and Development of Self-propelled Pineapple Intelligent Spray Injection Accelerator</p><p>Role: Research Assistant.</p><p>Engineered an annotation-free Cross Multi-Style Translator and edge vision/motion control system for autonomous spraying.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/digital_twin.png" alt="Five-axis machine tool digital twin"></div><div class="project-content"><p class="project-meta">Jun. 2021 – May 2025 · National Science and Technology Council</p><p class="project-title">Research and Development of Intelligent Technologies for Five-axis Machine Tools with Integrating Edge Computing and Digital Twins</p><p>Role: Research Assistant.</p><p>Developed distributed edge-AI computing and acoustic denoising systems for five-axis machine tools.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/rgbd_measurement.png" alt="RGB-D non-contact body measurement system"></div><div class="project-content"><p class="project-meta">Jul. 2020 – Dec. 2021 · Wang Zhanyang Charitable Trust</p><p class="project-title">Non-Contact Human Body Circumference Measurement System</p><p>Role: Research Assistant.</p><p>Developed a non-contact RGB-D and OpenPose 3D anthropometric system for portable community health screening.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/color_3d_printing.png" alt="Photo-curable color 3D printing system"></div><div class="project-content"><p class="project-meta">May 2014 – Apr. 2015 · National Science and Technology Council</p><p class="project-title">Research and Development of a Photo-Curable Color 3D Additive Manufacturing System</p><p>Role: Research Assistant.</p><p>Developed a PC-based multi-axis mechatronics and dual-piezo-inkjet 3D printing system.</p></div></article>
-  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./image/flow_sensor.png" alt="Automated flow sensor calibration system"></div><div class="project-content"><p class="project-meta">May 2013 – Apr. 2014 · Industry-Academia Collaboration</p><p class="project-title">Automated Quality Inspection and Temperature-Humidity Calibration Data Acquisition for Flow Sensors</p><p>Role: Research Assistant.</p><p>Developed an automated sensor calibration and data acquisition system with closed-loop temperature control.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/ai_manufacturing.gif" alt="Generative AI smart manufacturing demonstration"></div><div class="project-content"><p class="project-meta">Jun. 2025 – May 2027 · National Science and Technology Council</p><p class="project-title">Integration of Edge Computing Modules in the Development of Generative AI Smart Manufacturing Systems</p><p>Role: Research Assistant.</p><p>Developed a noise-robust, edge-deployed multimodal LLM/VLM RAG platform and a conditional diffusion model for cutting data synthesis.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/aiyu_recognition.png" alt="Aiyu fruit maturity recognition system"></div><div class="project-content"><p class="project-meta">Jan. 2024 – Dec. 2025 · Ministry of Agriculture</p><p class="project-title">Development of an Intelligent Identification System for Jelly Fig Fruit Maturity</p><p>Role: Research Assistant.</p><p>Engineered an edge-assisted IoT mobile vision system with decoupled localization and cross-modal fusion for Aiyu fruit grading.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/cnc_edge_ai.png" alt="Embedded AI chip and CNC controller"></div><div class="project-content"><p class="project-meta">Jun. 2022 – May 2026 · National Science and Technology Council</p><p class="project-title">System Design and Development on Integrating an Embedded AI Chip with a 5-axis CNC Controller</p><p>Role: Research Assistant.</p><p>Developed an on-premises AI model management platform on NPU-based CNC controllers for model training and deployment.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/pineapple_spraying.png" alt="Pineapple intelligent spraying system"></div><div class="project-content"><p class="project-meta">Jan. 2022 – Dec. 2022 · Ministry of Agriculture</p><p class="project-title">Research and Development of Self-propelled Pineapple Intelligent Spray Injection Accelerator</p><p>Role: Research Assistant.</p><p>Engineered an annotation-free Cross Multi-Style Translator and edge vision/motion control system for autonomous spraying.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/digital_twin.png" alt="Five-axis machine tool digital twin"></div><div class="project-content"><p class="project-meta">Jun. 2021 – May 2025 · National Science and Technology Council</p><p class="project-title">Research and Development of Intelligent Technologies for Five-axis Machine Tools with Integrating Edge Computing and Digital Twins</p><p>Role: Research Assistant.</p><p>Developed distributed edge-AI computing and acoustic denoising systems for five-axis machine tools.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/rgbd_measurement.png" alt="RGB-D non-contact body measurement system"></div><div class="project-content"><p class="project-meta">Jul. 2020 – Dec. 2021 · Wang Zhanyang Charitable Trust</p><p class="project-title">Non-Contact Human Body Circumference Measurement System</p><p>Role: Research Assistant.</p><p>Developed a non-contact RGB-D and OpenPose 3D anthropometric system for portable community health screening.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/color_3d_printing.png" alt="Photo-curable color 3D printing system"></div><div class="project-content"><p class="project-meta">May 2014 – Apr. 2015 · National Science and Technology Council</p><p class="project-title">Research and Development of a Photo-Curable Color 3D Additive Manufacturing System</p><p>Role: Research Assistant.</p><p>Developed a PC-based multi-axis mechatronics and dual-piezo-inkjet 3D printing system.</p></div></article>
+  <article class="project"><div class="project-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0"><img src="./images/flow_sensor.png" alt="Automated flow sensor calibration system"></div><div class="project-content"><p class="project-meta">May 2013 – Apr. 2014 · Industry-Academia Collaboration</p><p class="project-title">Automated Quality Inspection and Temperature-Humidity Calibration Data Acquisition for Flow Sensors</p><p>Role: Research Assistant.</p><p>Developed an automated sensor calibration and data acquisition system with closed-loop temperature control.</p></div></article>
 </div></section>
 <section id="teaching"><h2>Teaching Experience</h2><div class="timeline">
   <div class="timeline-item"><div class="date">Jul. 2021</div><div><p class="item-title">Guest Lecturer — The Techniques and Practices of Advanced Robot Arm (D0034)</p><p class="item-subtitle">Department of Mechanical Engineering, National Pingtung University of Science and Technology</p><p>Delivered 15 hours of hands-on lectures on RGB-D 3D sensing, human pose estimation, and Python-based deep learning computer vision.</p></div></div>
@@ -144,6 +163,69 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 </div>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Automatically cycle through the three screw research images with a
+// bottom-to-top curtain wipe: 1.png -> 2.png -> 3.png -> 1.png.
+(function initScrewCurtain(){
+  const gallery=document.getElementById("screwGallery");
+  if(!gallery) return;
+  const current=gallery.querySelector(".wipe-current");
+  const next=gallery.querySelector(".wipe-next img");
+  const line=gallery.querySelector(".wipe-line");
+  const imageList=["./image/1.png","./image/2.png","./image/3.png"];
+  const transitionMs=2200;
+  const pauseMs=900;
+  let index=0;
+  let timer=null;
+  let stopped=false;
+
+  imageList.forEach(function(src){const preload=new Image();preload.src=src;});
+
+  function schedule(){
+    if(!stopped) timer=window.setTimeout(showNext,pauseMs);
+  }
+
+  function showNext(){
+    if(stopped) return;
+    const nextIndex=(index+1)%imageList.length;
+    const nextSrc=imageList[nextIndex];
+    next.onload=function(){
+      next.onload=null;
+      gallery.classList.remove("animating");
+      void gallery.offsetWidth;
+      gallery.classList.add("animating");
+      window.setTimeout(function(){
+        current.src=nextSrc;
+        current.alt="Screw anomaly research image "+(nextIndex+1);
+        index=nextIndex;
+        gallery.classList.remove("animating");
+        // Reset the overlay to the following image before the next cycle.
+        next.src=imageList[(index+1)%imageList.length];
+        schedule();
+      },transitionMs);
+    };
+    next.onerror=function(){
+      next.onerror=null;
+      console.error("Unable to load screw research image:",nextSrc);
+      schedule();
+    };
+    next.src=nextSrc;
+    if(next.complete && next.naturalWidth>0) next.onload();
+  }
+
+  // Start after the first image has loaded. If it fails, the browser still
+  // reports the missing image and the console shows which path to check.
+  if(current.complete && current.naturalWidth>0){schedule();}
+  else current.addEventListener("load",schedule,{once:true});
+})();
+
+function openScrewLightbox(){
+  const gallery=document.getElementById("screwGallery");
+  if(!gallery) return;
+  // Show the image currently visible in the gallery, not the incoming layer.
+  openLightbox(gallery.querySelector(".wipe-current"));
+}
+
 function openLightbox(image){
   if(!image || !image.src || !image.naturalWidth){return;}
   const lightbox=document.getElementById("imageLightbox");
@@ -161,7 +243,11 @@ function closeLightbox(event){
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeLightbox();});
 document.querySelectorAll(".paper-media,.project-media").forEach(function(box){
   box.addEventListener("keydown",function(event){
-    if(event.key==="Enter" || event.key===" "){event.preventDefault();openLightbox(box.querySelector("img"));}
+    if(event.key==="Enter" || event.key===" "){
+      event.preventDefault();
+      if(box.classList.contains("screw-wipe-media")) openScrewLightbox();
+      else openLightbox(box.querySelector("img"));
+    }
   });
 });
 const navLinks=document.querySelectorAll(".nav a");
