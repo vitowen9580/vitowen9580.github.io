@@ -99,20 +99,55 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 </div></section>
 <section id="publications"><h2>Publications</h2><h3>International Journal Articles</h3><div class="paper-list">
   
-  
-  <article class="paper">
-      <div class="paper-media screw-wipe-media" aria-label="Single screw sample showing input, restored result, and anomaly score map">
-      <p class="screw-wipe-label" id="screwStageLabel">Input</p>
-      <div class="screw-wipe-gallery" id="screwGallery" data-images="./image/1.png,./image/2.png,./image/3.png" role="button" tabindex="0" aria-label="Enlarge screw research result">
-        <img class="wipe-current" src="./image/1.png" alt="Input screw image">
-        <div class="wipe-next"><img src="./image/2.png" alt=""></div>
-        <div class="wipe-line" aria-hidden="true"></div>
+<article class="paper">
+
+  <!-- REAL: Input / Restored image comparison -->
+  <div class="paper-media screw-wipe-media"
+       aria-label="REAL input and restored image comparison">
+
+    <p class="screw-wipe-label" id="realStageLabel">Input</p>
+
+    <div class="screw-wipe-gallery"
+         id="realGallery"
+         data-images="./image/real_input.png,./image/real_restored.png"
+         role="button"
+         tabindex="0"
+         aria-label="Enlarge REAL input and restored images">
+
+      <img class="wipe-current"
+           src="./image/real_input.png"
+           alt="Input">
+
+      <div class="wipe-next">
+        <img src="./image/real_restored.png" alt="Restored">
       </div>
+
+      <div class="wipe-line" aria-hidden="true"></div>
+
     </div>
-    
-    <!-- <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge REAL paper figure"><img src="./images/real_architecture.png" alt="REAL architecture figure" onerror="this.style.opacity='.25'"></div> -->
-    <div class="paper-content"><p class="paper-title">REAL: Representation-adaptive degradation localization for reliable perception under diverse weather conditions</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Neurocomputing, 2026, p. 135156. SCIE Q1.</p><div class="paper-links"><a href="#" aria-label="REAL paper link">Paper</a></div></div>
-  </article>
+  </div>
+
+  <!-- REAL paper information -->
+  <div class="paper-content">
+    <p class="paper-title">
+      REAL: Representation-adaptive degradation localization for reliable perception under diverse weather conditions
+    </p>
+
+    <p class="authors">
+      <strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung
+    </p>
+
+    <p class="venue">
+      Neurocomputing, 2026, p. 135156. SCIE Q1.
+    </p>
+
+    <div class="paper-links">
+      <a href="#" aria-label="REAL paper link">Paper</a>
+      <a href="#" aria-label="REAL code link">Code</a>
+    </div>
+  </div>
+
+</article>
   
   <article class="paper">
     <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge CLEAR paper figure"><img src="./images/clear_architecture.png" alt="CLEAR architecture figure" onerror="this.style.opacity='.25'"></div>
