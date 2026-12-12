@@ -43,6 +43,9 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 .screw-wipe-gallery .wipe-line{position:absolute;z-index:2;left:0;top:100%;width:100%;height:2px;background:rgba(255,255,255,.98);box-shadow:0 0 8px rgba(255,255,255,.75);opacity:0;pointer-events:none}
 .screw-wipe-gallery.animating .wipe-next{animation:screwCurtainUp 2.2s ease-in-out forwards}
 .screw-wipe-gallery.animating .wipe-line{opacity:1;animation:screwLineUp 2.2s ease-in-out forwards}
+#realGallery {
+  aspect-ratio: 16 / 9;
+}
 @keyframes screwCurtainUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes screwLineUp{from{top:100%}to{top:0%}}
 @media(prefers-reduced-motion:reduce){.screw-wipe-gallery.animating .wipe-next,.screw-wipe-gallery.animating .wipe-line{animation-duration:.01ms}}
