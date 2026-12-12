@@ -43,8 +43,14 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 .screw-wipe-gallery .wipe-next{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path}
 .screw-wipe-gallery .wipe-next img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:none!important}
 .screw-wipe-gallery .wipe-line{position:absolute;z-index:2;left:0;top:100%;width:100%;height:2px;background:rgba(255,255,255,.98);box-shadow:0 0 8px rgba(255,255,255,.75);opacity:0;pointer-events:none}
-.screw-wipe-gallery.animating .wipe-next{animation:screwCurtainUp 2.2s ease-in-out forwards}
-.screw-wipe-gallery.animating .wipe-line{opacity:1;animation:screwLineUp 2.2s ease-in-out forwards}
+.screw-wipe-gallery.animating .wipe-next{
+  animation:screwCurtainUp 2.2s linear forwards;
+}
+
+.screw-wipe-gallery.animating .wipe-line{
+  opacity:1;
+  animation:screwLineUp 2.2s linear forwards;
+}
 /* REAL keeps a widescreen 16:9 image while sharing the same 290px column as other papers. */
 #realGallery {
   aspect-ratio: 16 / 9;
