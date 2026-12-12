@@ -24,7 +24,9 @@ section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;f
 .timeline{display:grid;gap:18px}.timeline-item{display:grid;grid-template-columns:145px minmax(0,1fr);gap:18px;padding-bottom:17px;border-bottom:1px solid var(--line)}.date{color:var(--muted);font-size:13px;font-weight:650}.item-title{font-weight:700;margin:0 0 3px}.item-subtitle{color:var(--muted);font-size:14px;margin:0 0 7px}
 /* Paper and project cards: figure on the left, information on the right */
 .paper-list,.project-grid{display:grid;gap:16px}
-.paper,.project{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 8px 28px rgba(44,30,48,.06)}
+.paper,.project{display:grid;gap:24px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 8px 28px rgba(44,30,48,.06)}
+.paper{grid-template-columns:290px minmax(0,1fr)}
+.project{grid-template-columns:230px minmax(0,1fr)}
 .paper-media,.project-media{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:#f7f7f7;border:1px solid var(--line);cursor:zoom-in;position:relative}
 .paper-media img,.project-media img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
 .paper-media:hover img,.project-media:hover img{transform:scale(1.10)}
@@ -33,7 +35,7 @@ section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;f
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small-card{border:1px solid var(--line);border-radius:13px;padding:15px 17px}.small-card h3{margin:0 0 7px;font-size:16px}.small-card p{color:var(--muted);font-size:14px;margin:0}.note{background:#fbf8fb;border-left:3px solid var(--accent);padding:12px 15px;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
 /* Single screw result viewer: Input -> Restored -> Anomaly Score Map */
-.paper.screw-paper{grid-template-columns:minmax(220px,290) minmax(0,1fr);gap:24px}
+.paper.screw-paper{grid-template-columns:290px minmax(0,1fr);gap:24px}
 .paper-media.screw-wipe-media{aspect-ratio:auto;overflow:visible;border:0;background:transparent;cursor:default}
 .screw-wipe-label{font-size:13px;font-weight:750;letter-spacing:.2px;color:var(--accent-dark);text-align:center;margin:0 0 9px}
 .screw-wipe-gallery{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#111;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
@@ -43,13 +45,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 .screw-wipe-gallery .wipe-line{position:absolute;z-index:2;left:0;top:100%;width:100%;height:2px;background:rgba(255,255,255,.98);box-shadow:0 0 8px rgba(255,255,255,.75);opacity:0;pointer-events:none}
 .screw-wipe-gallery.animating .wipe-next{animation:screwCurtainUp 2.2s ease-in-out forwards}
 .screw-wipe-gallery.animating .wipe-line{opacity:1;animation:screwLineUp 2.2s ease-in-out forwards}
+/* REAL keeps a widescreen 16:9 image while sharing the same 290px column as other papers. */
 #realGallery {
   aspect-ratio: 16 / 9;
   width: 100%;
-}
-
-.paper:not(.screw-paper):has(#realGallery) {
-  grid-template-columns: minmax(220px,290px) minmax(0,1fr);
 }
 @keyframes screwCurtainUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes screwLineUp{from{top:100%}to{top:0%}}
@@ -117,13 +116,13 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 
     <div class="screw-wipe-gallery"
          id="realGallery"
-         data-images="./image/real_input.png.png,./image/real_restored.png"
+         data-images="./image/real_input.png,./image/real_restored.png"
          role="button"
          tabindex="0"
          aria-label="Enlarge REAL input and restored images">
 
       <img class="wipe-current"
-           src="./image/real_input.png.png"
+           src="./image/real_input.png"
            alt="Input">
 
       <div class="wipe-next">
