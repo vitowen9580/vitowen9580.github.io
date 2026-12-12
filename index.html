@@ -277,10 +277,78 @@ document.getElementById("year").textContent = new Date().getFullYear();
   }
 })();
 
-function openScrewLightbox(gallery){
+// REAL: Input -> Restored
+(function initREALCurtain(){
+  const gallery = document.getElementById("realGallery");
   if(!gallery) return;
-  openLightbox(gallery.querySelector(".wipe-current"));
-}
+
+  const images = (gallery.dataset.images || "")
+    .split(",").map(path => path.trim());
+
+  const labels = ["Input", "Restored"];
+  const current = gallery.querySelector(".wipe-current");
+  const next = gallery.querySelector(".wipe-next img");
+  const label = document.getElementById("realStageLabel");
+
+  const duration = 2200;
+  const pause = 1000;
+
+  let index = 0;
+  let running = false;
+
+  async function loadImage(src){
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => {
+        console.error("Unable to load REAL image:", src);
+        resolve(false);
+      };
+      img.src = src;
+      if(img.complete && img.naturalWidth > 0) resolve(true);
+    });
+  }
+
+  async function cycle(){
+    if(running) return;
+    running = true;
+
+    const nextIndex = (index + 1) % images.length;
+    const loaded = await loadImage(images[nextIndex]);
+
+    if(!loaded){
+      running = false;
+      return;
+    }
+
+    next.src = images[nextIndex];
+
+    requestAnimationFrame(() => {
+      gallery.classList.remove("animating");
+      void gallery.offsetWidth;
+      gallery.classList.add("animating");
+    });
+
+    window.setTimeout(() => {
+      current.src = images[nextIndex];
+      current.alt = labels[nextIndex];
+      label.textContent = labels[nextIndex];
+
+      gallery.classList.remove("animating");
+
+      index = nextIndex;
+      running = false;
+
+      window.setTimeout(cycle, pause);
+    }, duration);
+  }
+
+  loadImage(images[0]).then(loaded => {
+    if(loaded) {
+      window.setTimeout(cycle, 1500);
+    }
+  });
+})();
 
 function openLightbox(image){
   if(!image || !image.src || !image.naturalWidth){return;}
