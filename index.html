@@ -57,6 +57,24 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   width: 100%;
 }
   @keyframes screwLineUp{from{top:100%}to{top:0%}}
+  /* Reveal the next image progressively from bottom to top */
+@keyframes screwCurtainUp{
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes screwLineUp{
+  from {
+    top:100%;
+  }
+  to {
+    top:0%;
+  }
+}
 @media(prefers-reduced-motion:reduce){.screw-wipe-gallery.animating .wipe-next,.screw-wipe-gallery.animating .wipe-line{animation-duration:.01ms}}
 
 /* Full-size image lightbox */
