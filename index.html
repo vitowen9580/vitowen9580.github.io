@@ -50,16 +50,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   aspect-ratio: 16 / 9;
   width: 100%;
 }
-/* Screw: scale down image and fill the surrounding area with black */
-#screwGallery .wipe-current,
-#screwGallery .wipe-next img {
-  width: 80%;
-  height: 80%;
-  left: 10%;
-  top: 10%;
-  object-fit: contain;
-  background: #111;
-}
   @keyframes screwLineUp{from{top:100%}to{top:0%}}
 @media(prefers-reduced-motion:reduce){.screw-wipe-gallery.animating .wipe-next,.screw-wipe-gallery.animating .wipe-line{animation-duration:.01ms}}
 
@@ -131,7 +121,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
          aria-label="Enlarge REAL input and restored images">
 
       <img class="wipe-current"
-           src="./image/real_input.png"
+           src="./image/real_input.png.png"
            alt="Input">
 
       <div class="wipe-next">
