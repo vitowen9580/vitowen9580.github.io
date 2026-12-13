@@ -203,41 +203,54 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   </article>
 
 <article class="paper screw-paper">
-  <div class="paper-media screw-wipe-media">
+  <div class="paper-media screw-wipe-media"
+       aria-label="Three screw samples showing input, restored results, and anomaly score maps">
 
-    <div class="screw-sample">
-      <p class="screw-wipe-label">Screw 1 — Input</p>
-      <div class="screw-wipe-gallery"
-           data-images="./image/1.png,./image/2.png,./image/3.png"
-           data-labels="Input,Restored,Anomaly Score Map">
-        <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
-        <div class="wipe-next"><img src="./image/2.png" alt=""></div>
-        <div class="wipe-line"></div>
+    <div class="screw-three-grid">
+
+      <!-- Screw 1 -->
+      <div class="screw-sample">
+        <p class="screw-wipe-label">Screw 1 — Input</p>
+        <div class="screw-wipe-gallery"
+             data-images="./image/1.png,./image/2.png,./image/3.png"
+             data-labels="Input,Restored,Anomaly Score Map">
+          <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
+          <div class="wipe-next">
+            <img src="./image/2.png" alt="">
+          </div>
+          <div class="wipe-line" aria-hidden="true"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="screw-sample">
-      <p class="screw-wipe-label">Screw 2 — Input</p>
-      <div class="screw-wipe-gallery"
-           data-images="./image/4.png,./image/5.png,./image/6.png"
-           data-labels="Input,Restored,Anomaly Score Map">
-        <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
-        <div class="wipe-next"><img src="./image/5.png" alt=""></div>
-        <div class="wipe-line"></div>
+      <!-- Screw 2 -->
+      <div class="screw-sample">
+        <p class="screw-wipe-label">Screw 2 — Input</p>
+        <div class="screw-wipe-gallery"
+             data-images="./image/4.png,./image/5.png,./image/6.png"
+             data-labels="Input,Restored,Anomaly Score Map">
+          <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
+          <div class="wipe-next">
+            <img src="./image/5.png" alt="">
+          </div>
+          <div class="wipe-line" aria-hidden="true"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="screw-sample">
-      <p class="screw-wipe-label">Screw 3 — Input</p>
-      <div class="screw-wipe-gallery"
-           data-images="./image/7.png,./image/8.png,./image/9.png"
-           data-labels="Input,Restored,Anomaly Score Map">
-        <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
-        <div class="wipe-next"><img src="./image/8.png" alt=""></div>
-        <div class="wipe-line"></div>
+      <!-- Screw 3 -->
+      <div class="screw-sample">
+        <p class="screw-wipe-label">Screw 3 — Input</p>
+        <div class="screw-wipe-gallery"
+             data-images="./image/7.png,./image/8.png,./image/9.png"
+             data-labels="Input,Restored,Anomaly Score Map">
+          <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
+          <div class="wipe-next">
+            <img src="./image/8.png" alt="">
+          </div>
+          <div class="wipe-line" aria-hidden="true"></div>
+        </div>
       </div>
-    </div>
 
+    </div>
   </div>
 
   <div class="paper-content">
@@ -256,19 +269,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     </div>
   </div>
 </article>
-  
-  <!-- <article class="paper screw-paper">
-    <div class="paper-media screw-wipe-media" aria-label="Single screw sample showing input, restored result, and anomaly score map">
-      <p class="screw-wipe-label" id="screwStageLabel">Input</p>
-      <div class="screw-wipe-gallery" id="screwGallery" data-images="./image/1.png,./image/2.png,./image/3.png" role="button" tabindex="0" aria-label="Enlarge screw research result">
-        <img class="wipe-current" src="./image/1.png" alt="Input screw image">
-        <div class="wipe-next"><img src="./image/2.png" alt=""></div>
-        <div class="wipe-line" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="paper-content"><p class="paper-title">Promoting Accurate Image Reconstruction via Synthetic Noise for Unsupervised Screw Anomaly Detection and Location</p><p class="authors"><strong>Jian-Wen Chen</strong>, Wan-Ju Lin, Kuan-Ming Li, Dariusz Mrozek, and Che-Lun Hung</p><p class="venue">IEEE Transactions on Instrumentation and Measurement, 2025. SCIE Q1.</p><div class="paper-links"><a href="https://ieeexplore.ieee.org/abstract/document/10912645/">Paper</a><a href="https://github.com/vitowen9580/ScrewNet">Code</a></div></div>
-  </article> -->
-
   
 </div>
 <h3>Conference Papers</h3><div class="paper-list">
