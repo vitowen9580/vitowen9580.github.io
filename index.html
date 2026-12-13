@@ -22,6 +22,11 @@ a{color:var(--accent-dark);text-decoration:none}a:hover{text-decoration:underlin
 .sidebar-social{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .sidebar-social a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:9px;color:var(--accent-dark);font-size:12px;font-weight:650;background:#fff;box-shadow:0 2px 5px rgba(44,30,48,.07);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .sidebar-social a:hover{background:var(--accent-soft);transform:translateY(-2px);box-shadow:0 4px 9px rgba(44,30,48,.12);text-decoration:none}
+.sidebar-social a{width:42px;min-width:42px;height:40px;padding:0}
+.sidebar-social svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-social a[aria-label="GitHub"] svg{fill:currentColor;stroke:none}
+.cv-download svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 .cv-download{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 14px;border-radius:9px;background:linear-gradient(180deg,#806783 0%,#604764 100%);color:#fff;font-size:13px;font-weight:700;box-shadow:0 3px 0 #49354d,0 5px 10px rgba(44,30,48,.16),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .18s ease,box-shadow .18s ease}
 .cv-download:hover{transform:translateY(-1px);box-shadow:0 4px 0 #49354d,0 7px 12px rgba(44,30,48,.18);text-decoration:none}
 .cv-download:active{transform:translateY(2px);box-shadow:0 1px 0 #49354d,0 2px 5px rgba(44,30,48,.14)}
@@ -376,12 +381,19 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   </nav>
   <div class="sidebar-links" aria-label="External profiles and CV">
     <div class="sidebar-social">
-      <a href="mailto:vito9580@gapp.nthu.edu.tw" aria-label="Email">Email</a>
-      <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">Scholar</a>
-      <a href="https://github.com/vitowen9580" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+      <a href="mailto:vito9580@gapp.nthu.edu.tw" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+      </a>
+      <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.2 12 3l10 6.2-10 6.1L2 9.2Z"/><path d="M6 12.1v4.1c3.5 3.1 8.5 3.1 12 0v-4.1M21 9.5v6"/><circle cx="21" cy="17.5" r="1"/></svg>
+      </a>
+      <a href="https://github.com/vitowen9580" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.2 1.3-4.2-2.1-5.9-2.5M15 21v-3.4c0-1 .1-1.6-.5-2.2 3.2-.4 6.5-1.6 6.5-7.1 0-1.6-.6-2.9-1.6-3.9.2-.4.7-1.9-.2-3.8 0 0-1.3-.4-4.2 1.6a14.5 14.5 0 0 0-7.6 0C4.5.2 3.2.6 3.2.6c-.9 1.9-.4 3.4-.2 3.8a5.6 5.6 0 0 0-1.6 3.9c0 5.5 3.3 6.7 6.5 7.1-.5.5-.6 1.1-.6 2.2V21"/></svg>
+      </a>
     </div>
     <a class="cv-download" href="./CV_Jian-Wen_Chen.pdf" download>
-      <span aria-hidden="true">⇩</span> Download CV
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+      Download CV
     </a>
   </div>
 </aside>
@@ -392,7 +404,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   <h2>Research Interests</h2>
   <div class="research-framework">
     <img
-      src="./image/Research_Interests.webp"
+      src="./image/Research_Interests.png"
       alt="Research framework illustrating Robust Perception, Multimodal Reasoning and Generative AI, Efficient Computing, and Environment and Applications."
       loading="lazy">
   </div>
