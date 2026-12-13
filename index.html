@@ -359,61 +359,102 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // One screw sample cycles through Input, Restored, and Anomaly Score Map.
-(function initScrewCurtain(){
-  const gallery=document.getElementById("screwGallery");
-  if(!gallery) return;
-  const images=(gallery.dataset.images || "").split(",").map(path=>path.trim());
-  const labels=["Input","Restored","Anomaly Score Map"];
-  const current=gallery.querySelector(".wipe-current");
-  const next=gallery.querySelector(".wipe-next img");
-  const label=document.getElementById("screwStageLabel");
-  const duration=2200;
-  const pause=1000;
-  let index=0;
-  let running=false;
+(function initScrewCurtain() {
+  const galleries = Array.from(
+    document.querySelectorAll(".screw-three-grid .screw-wipe-gallery")
+  );
 
-  images.forEach(src=>{const preload=new Image();preload.src=src;});
+  if (galleries.length === 0) return;
 
-  function loadImage(src){
-    return new Promise(resolve=>{
-      const img=new Image();
-      img.onload=()=>resolve(true);
-      img.onerror=()=>{console.error("Unable to load screw image:",src);resolve(false);};
-      img.src=src;
-      if(img.complete && img.naturalWidth>0) resolve(true);
+  const duration = 2200;
+  const pause = 1000;
+
+  const samples = galleries.map((gallery, i) => ({
+    gallery,
+    current: gallery.querySelector(".wipe-current"),
+    next: gallery.querySelector(".wipe-next img"),
+    label: gallery.parentElement.querySelector(".screw-wipe-label"),
+    images: gallery.dataset.images.split(",").map(s => s.trim()),
+    labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score Map")
+      .split(",").map(s => s.trim()),
+    index: 0,
+    number: i + 1
+  }));
+
+  function loadImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => {
+        console.error("Unable to load screw image:", src);
+        resolve(false);
+      };
+      img.src = src;
+
+      if (img.complete && img.naturalWidth > 0) resolve(true);
     });
   }
 
-  async function cycle(){
-    if(running) return;
-    running=true;
-    const nextIndex=(index+1)%images.length;
-    const loaded=await loadImage(images[nextIndex]);
-    if(!loaded){running=false;return;}
-    next.src=images[nextIndex];
-    requestAnimationFrame(()=>{
-      gallery.classList.remove("animating");
-      void gallery.offsetWidth;
-      gallery.classList.add("animating");
+  async function cycle() {
+    // All three screws move to the same next stage.
+    const nextIndexes = samples.map(
+      sample => (sample.index + 1) % sample.images.length
+    );
+
+    // Wait until all three next images are loaded.
+    const loaded = await Promise.all(
+      samples.map((sample, i) =>
+        loadImage(sample.images[nextIndexes[i]])
+      )
+    );
+
+    if (loaded.some(ok => !ok)) {
+      setTimeout(cycle, pause);
+      return;
+    }
+
+    // Prepare all three images.
+    samples.forEach((sample, i) => {
+      sample.next.src = sample.images[nextIndexes[i]];
+      sample.gallery.classList.remove("animating");
+      void sample.gallery.offsetWidth;
     });
-    window.setTimeout(()=>{
-      current.src=images[nextIndex];
-      current.alt=labels[nextIndex]+" screw image";
-      label.textContent=labels[nextIndex];
-      gallery.classList.remove("animating");
-      next.src=images[(nextIndex+1)%images.length];
-      index=nextIndex;
-      running=false;
-      window.setTimeout(cycle,pause);
-    },duration);
+
+    // Start all three wipe animations together.
+    requestAnimationFrame(() => {
+      samples.forEach(sample => {
+        sample.gallery.classList.add("animating");
+      });
+    });
+
+    // Update all images and labels after the wipe.
+    setTimeout(() => {
+      samples.forEach((sample, i) => {
+        const nextIndex = nextIndexes[i];
+
+        sample.current.src = sample.images[nextIndex];
+        sample.current.alt =
+          `Screw ${sample.number} ${sample.labels[nextIndex]}`;
+
+        sample.label.textContent =
+          `Screw ${sample.number} — ${sample.labels[nextIndex]}`;
+
+        sample.gallery.classList.remove("animating");
+        sample.index = nextIndex;
+      });
+
+      setTimeout(cycle, pause);
+    }, duration);
   }
 
-  if(current.complete && current.naturalWidth>0){
-    window.setTimeout(cycle,1500);
-  } else {
-    current.addEventListener("load",()=>window.setTimeout(cycle,1500),{once:true});
-    current.addEventListener("error",()=>console.error("Unable to load initial screw image:",images[0]),{once:true});
-  }
+  // Start only after all initial images are loaded.
+  Promise.all(
+    samples.map(sample => loadImage(sample.images[0]))
+  ).then(loaded => {
+    if (loaded.every(Boolean)) {
+      setTimeout(cycle, 1500);
+    }
+  });
 })();
 
 // REAL: Input -> Restored
