@@ -136,6 +136,229 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   color: var(--accent-dark);
   min-height: 20px;
 }
+  /* CLEAR weather carousel */
+.paper.clear-paper {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.clear-viewer {
+  width: 100%;
+  padding: 4px;
+}
+
+.clear-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.clear-weather-name {
+  min-width: 100px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--accent-dark);
+}
+
+.clear-arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.clear-arrow:hover {
+  background: var(--accent-soft);
+}
+
+.clear-section {
+  margin-bottom: 18px;
+}
+
+.clear-section h4 {
+  font-size: 15px;
+  margin: 0 0 9px;
+  color: var(--ink);
+}
+
+.clear-detection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.clear-segmentation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.clear-result {
+  min-width: 0;
+}
+
+.clear-result p {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.clear-result img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f7f7f7;
+  cursor: zoom-in;
+}
+
+.clear-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.clear-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d5cbd7;
+  cursor: pointer;
+}
+
+.clear-dot.active {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.clear-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+@media(max-width:650px) {
+  .clear-segmentation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clear-detection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  // CLEAR: Haze -> Rain -> Snow
+(function initCLEARCarousel() {
+
+  const viewer = document.getElementById("clearViewer");
+  if (!viewer) return;
+
+  const weather = [
+    {
+      name: "Haze",
+      detectionDegraded: "./images/Detection (Degraded)_haze.png",
+      detectionOurs: "./images/Detection (Ours)_haze.png",
+      segInput: "./images/Degraded_Input_haze.png",
+      segDegraded: "./images/Segmentation (Degraded)_haze.png",
+      segOurs: "./images/Segmentation (Ours)_haze.png"
+    },
+    {
+      name: "Rain",
+      detectionDegraded: "./images/Detection (Degraded)_rain.png",
+      detectionOurs: "./images/Detection (Ours)_rain.png",
+      segInput: "./images/Degraded_Input_rain.png",
+      segDegraded: "./images/Segmentation (Degraded)_rain.png",
+      segOurs: "./images/Segmentation (Ours)_rain.png"
+    },
+    {
+      name: "Snow",
+      detectionDegraded: "./images/Detection (Degraded)_snow.png",
+      detectionOurs: "./images/Detection (Ours)_snow.png",
+      segInput: "./images/Degraded_Input_snow.png",
+      segDegraded: "./images/Segmentation (Degraded)_snow.png",
+      segOurs: "./images/Segmentation (Ours)_snow.png"
+    }
+  ];
+
+  let currentIndex = 0;
+
+  const elements = {
+    name: document.getElementById("clearWeatherName"),
+    detectionDegraded: document.getElementById("clearDetectionDegraded"),
+    detectionOurs: document.getElementById("clearDetectionOurs"),
+    segInput: document.getElementById("clearSegInput"),
+    segDegraded: document.getElementById("clearSegDegraded"),
+    segOurs: document.getElementById("clearSegOurs")
+  };
+
+  function showWeather(index) {
+    currentIndex = (index + weather.length) % weather.length;
+    const item = weather[currentIndex];
+
+    elements.name.textContent = item.name;
+
+    elements.detectionDegraded.src = item.detectionDegraded;
+    elements.detectionOurs.src = item.detectionOurs;
+    elements.segInput.src = item.segInput;
+    elements.segDegraded.src = item.segDegraded;
+    elements.segOurs.src = item.segOurs;
+
+    Object.keys(elements).forEach(key => {
+      if (key !== "name") {
+        elements[key].alt = `${key} - ${item.name}`;
+      }
+    });
+
+    document.querySelectorAll(".clear-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  document.getElementById("clearPrev").addEventListener("click", () => {
+    showWeather(currentIndex - 1);
+  });
+
+  document.getElementById("clearNext").addEventListener("click", () => {
+    showWeather(currentIndex + 1);
+  });
+
+  // Mouse wheel switches weather only when hovering over the CLEAR viewer.
+  viewer.addEventListener("wheel", event => {
+    if (Math.abs(event.deltaY) < 10) return;
+
+    event.preventDefault();
+
+    if (event.deltaY > 0) {
+      showWeather(currentIndex + 1);
+    } else {
+      showWeather(currentIndex - 1);
+    }
+  }, { passive: false });
+
+  // Click the indicators to switch weather.
+  document.querySelectorAll(".clear-dot").forEach(dot => {
+    dot.addEventListener("click", () => {
+      showWeather(Number(dot.dataset.index));
+    });
+  });
+
+  showWeather(0);
+
+})();
+  
 </style>
 </head>
 <body>
@@ -231,10 +454,107 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 
 </article>
   
-  <article class="paper">
-    <div class="paper-media" onclick="openLightbox(this.querySelector('img'))" role="button" tabindex="0" aria-label="Enlarge CLEAR paper figure"><img src="./images/clear_architecture.png" alt="CLEAR architecture figure" onerror="this.style.opacity='.25'"></div>
-    <div class="paper-content"><p class="paper-title">CLEAR: Closed-loop error-aware restoration for unpaired all-in-one bad-weather removal</p><p class="authors"><strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung</p><p class="venue">Expert Systems with Applications, 2026. (SCIE: Q1, IF: 9.4)</p><div class="paper-links"><a href="#" aria-label="CLEAR paper link">Paper</a></div></div>
-  </article>
+<article class="paper clear-paper">
+
+  <div class="clear-viewer" id="clearViewer">
+
+    <!-- Weather navigation -->
+    <div class="clear-nav">
+      <button type="button" class="clear-arrow" id="clearPrev" aria-label="Previous weather">
+        &#10094;
+      </button>
+
+      <div class="clear-weather-name" id="clearWeatherName">Haze</div>
+
+      <button type="button" class="clear-arrow" id="clearNext" aria-label="Next weather">
+        &#10095;
+      </button>
+    </div>
+
+    <!-- Object Detection -->
+    <div class="clear-section">
+      <h4>Object Detection</h4>
+
+      <div class="clear-detection-grid">
+        <div class="clear-result">
+          <p>Detection (Degraded)</p>
+          <img id="clearDetectionDegraded"
+               src="./images/Detection%20(Degraded)_haze.png"
+               alt="Detection Degraded Haze"
+               onclick="openLightbox(this)">
+        </div>
+
+        <div class="clear-result">
+          <p>Detection (Ours)</p>
+          <img id="clearDetectionOurs"
+               src="./images/Detection%20(Ours)_haze.png"
+               alt="Detection Ours Haze"
+               onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic Segmentation -->
+    <div class="clear-section">
+      <h4>Semantic Segmentation</h4>
+
+      <div class="clear-segmentation-grid">
+        <div class="clear-result">
+          <p>Degraded Input</p>
+          <img id="clearSegInput"
+               src="./images/Degraded_Input_haze.png"
+               alt="Degraded Input Haze"
+               onclick="openLightbox(this)">
+        </div>
+
+        <div class="clear-result">
+          <p>Segmentation (Degraded)</p>
+          <img id="clearSegDegraded"
+               src="./images/Segmentation%20(Degraded)_haze.png"
+               alt="Segmentation Degraded Haze"
+               onclick="openLightbox(this)">
+        </div>
+
+        <div class="clear-result">
+          <p>Segmentation (Ours)</p>
+          <img id="clearSegOurs"
+               src="./images/Segmentation%20(Ours)_haze.png"
+               alt="Segmentation Ours Haze"
+               onclick="openLightbox(this)">
+        </div>
+      </div>
+    </div>
+
+    <!-- Weather indicators -->
+    <div class="clear-indicators">
+      <span class="clear-dot active" data-index="0"></span>
+      <span class="clear-dot" data-index="1"></span>
+      <span class="clear-dot" data-index="2"></span>
+      <span class="clear-hint">Scroll or use arrows to switch weather</span>
+    </div>
+
+  </div>
+
+  <!-- Paper information -->
+  <div class="paper-content">
+    <p class="paper-title">
+      CLEAR: Closed-loop error-aware restoration for unpaired all-in-one bad-weather removal
+    </p>
+
+    <p class="authors">
+      <strong>Jian-Wen Chen</strong>, Chin Lung Lu, and Che-Lun Hung
+    </p>
+
+    <p class="venue">
+      Expert Systems with Applications, 2026. (SCIE: Q1, IF: 9.4)
+    </p>
+
+    <div class="paper-links">
+      <a href="#" aria-label="CLEAR paper link">Paper</a>
+    </div>
+  </div>
+
+</article>
   
 <article class="paper">
   <div class="paper-media video-media">
