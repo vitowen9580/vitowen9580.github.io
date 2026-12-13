@@ -279,10 +279,33 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 #clearDetectionGallery .wipe-next img {
   object-fit: contain;
 }
-#clearDetectionLabel {
-  min-height: 20px;
-  margin: 0 0 9px;
+#clearDetectionGallery {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  cursor: ns-resize;
 }
+#clearDetectionGallery .wipe-current,
+#clearDetectionGallery .wipe-next img {
+  object-fit: contain;
+}
+.clear-detection-media {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+}
+.clear-detection-heading,
+.clear-detection-label {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--muted);
+}
+.clear-detection-heading { color: var(--text); }
+.clear-detection-label { min-height: 18px; }
  </style>
 </head>
 <body>
@@ -380,24 +403,22 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   
 <article class="paper">
 
-  <div class="paper-media screw-wipe-media"
+  <div class="paper-media screw-wipe-media clear-detection-media"
        id="clearDetectionMedia"
        aria-label="CLEAR object detection results">
 
-    <p class="screw-wipe-label" id="clearDetectionLabel">
-      Haze · Detection (Degraded)
-    </p>
+    <p class="clear-detection-heading">Object Detection</p>
 
     <div class="screw-wipe-gallery"
          id="clearDetectionGallery"
          data-images="./image/Detection_Degraded_haze.png,./image/Detection_Ours_haze.png,./image/Detection_Degraded_rain.png,./image/Detection_Ours_rain.png,./image/Detection_Degraded_snow.png,./image/Detection_Ours_snow.png"
          role="button"
          tabindex="0"
-         aria-label="Scroll to switch CLEAR detection results">
+         aria-label="Scroll to switch CLEAR object detection results">
 
       <img class="wipe-current"
            src="./image/Detection_Degraded_haze.png"
-           alt="Haze Detection Degraded">
+           alt="Haze degraded object detection">
 
       <div class="wipe-next">
         <img src="./image/Detection_Ours_haze.png" alt="">
@@ -406,6 +427,8 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
       <div class="wipe-line" aria-hidden="true"></div>
 
     </div>
+
+    <p class="clear-detection-label" id="clearDetectionLabel">dehaze</p>
   </div>
 
   <div class="paper-content">
@@ -920,44 +943,28 @@ const observer=new IntersectionObserver(function(entries){
 observedSections.forEach(function(section){observer.observe(section);});
 
 
-// CLEAR Detection: continuous manual wheel navigation (REAL-style wipe).
+// CLEAR Detection: wheel-controlled sequence using the same timed wipe cycle.
 (function initCLEARDetectionScroll() {
   const media = document.getElementById("clearDetectionMedia");
   const gallery = document.getElementById("clearDetectionGallery");
   const label = document.getElementById("clearDetectionLabel");
-
   if (!media || !gallery || !label) return;
 
   const current = gallery.querySelector(".wipe-current");
   const next = gallery.querySelector(".wipe-next img");
-
-  const images = (gallery.dataset.images || "")
-    .split(",")
-    .map(path => path.trim())
-    .filter(Boolean);
-
-  const labels = [
-    "Haze · Detection (Degraded)",
-    "Haze · Detection (Ours)",
-    "Rain · Detection (Degraded)",
-    "Rain · Detection (Ours)",
-    "Snow · Detection (Degraded)",
-    "Snow · Detection (Ours)"
-  ];
-
-  if (!current || !next || images.length !== labels.length) {
+  const images = (gallery.dataset.images || "").split(",").map(path => path.trim()).filter(Boolean);
+  const stages = ["dehaze", "dehaze", "derain", "derain", "desnow", "desnow"];
+  if (!current || !next || images.length !== 6) {
     console.error("CLEAR Detection: expected six image paths and valid gallery elements.");
     return;
   }
 
   let index = 0;
   let wheelRemainder = 0;
-  let queue = [];
-  let processing = false;
-
+  let pendingSteps = 0;
+  let running = false;
   const duration = 550;
   const wheelStep = 35;
-  const maxQueuedSteps = 24;
 
   function loadImage(src) {
     return new Promise(resolve => {
@@ -972,84 +979,65 @@ observedSections.forEach(function(section){observer.observe(section);});
     });
   }
 
-  function enqueue(direction) {
-    if (queue.length < maxQueuedSteps) {
-      queue.push(direction);
-    }
-    processQueue();
-  }
-
-  async function processQueue() {
-    if (processing || queue.length === 0) return;
-
-    processing = true;
-    const direction = queue.shift();
+  async function cycle() {
+    if (running || pendingSteps === 0) return;
+    running = true;
+    const direction = pendingSteps > 0 ? 1 : -1;
+    pendingSteps -= direction;
     const nextIndex = (index + direction + images.length) % images.length;
 
     const loaded = await loadImage(images[nextIndex]);
-
     if (!loaded) {
-      processing = false;
-      processQueue();
+      running = false;
+      if (pendingSteps !== 0) setTimeout(cycle, 0);
       return;
     }
 
     next.src = images[nextIndex];
     gallery.classList.remove("animating");
     void gallery.offsetWidth;
+    requestAnimationFrame(() => gallery.classList.add("animating"));
 
-    requestAnimationFrame(() => {
-      gallery.classList.add("animating");
-    });
-
-    window.setTimeout(() => {
+    setTimeout(() => {
       current.src = images[nextIndex];
-      current.alt = labels[nextIndex];
-      label.textContent = labels[nextIndex];
+      current.alt = `CLEAR ${stages[nextIndex]} object detection`;
+      label.textContent = stages[nextIndex];
       gallery.classList.remove("animating");
-
       index = nextIndex;
-      processing = false;
-
-      // Immediately run the next queued scroll step; no wheel input is lost.
-      processQueue();
+      running = false;
+      if (pendingSteps !== 0) setTimeout(cycle, 0);
     }, duration);
   }
 
-  // Keep accumulating wheel movement while an animation is running.
-  // Each 35px of wheel movement queues one image transition.
   media.addEventListener("wheel", event => {
     event.preventDefault();
-
     wheelRemainder += event.deltaY;
-
     while (wheelRemainder >= wheelStep) {
-      enqueue(1);
+      pendingSteps = Math.min(24, pendingSteps + 1);
       wheelRemainder -= wheelStep;
     }
-
     while (wheelRemainder <= -wheelStep) {
-      enqueue(-1);
+      pendingSteps = Math.max(-24, pendingSteps - 1);
       wheelRemainder += wheelStep;
     }
+    if (!running && pendingSteps !== 0) setTimeout(cycle, 0);
   }, { passive: false });
 
   gallery.addEventListener("keydown", event => {
     if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();
-      enqueue(1);
+      pendingSteps = Math.min(24, pendingSteps + 1);
+      if (!running) setTimeout(cycle, 0);
     } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
-      enqueue(-1);
+      pendingSteps = Math.max(-24, pendingSteps - 1);
+      if (!running) setTimeout(cycle, 0);
     }
   });
 
-  // Preload images and report incorrect filenames/paths in the console.
-  images.forEach((src, i) => {
-    loadImage(src).then(ok => {
-      if (!ok) console.error(`CLEAR Detection image ${i + 1} not found: ${src}`);
-    });
-  });
+  images.forEach((src, i) => loadImage(src).then(ok => {
+    if (!ok) console.error(`CLEAR Detection image ${i + 1} not found: ${src}`);
+  }));
 })();
 
 </script>
