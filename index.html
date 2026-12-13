@@ -1002,8 +1002,9 @@ observedSections.forEach(function(section){observer.observe(section);});
     }, duration);
   }
 
-  // Scroll down = next stage; scroll up = previous stage.
-  gallery.addEventListener("wheel", event => {
+  // Listen on the whole left media panel, including the stage label.
+  const wheelArea = gallery.closest(".paper-media") || gallery;
+  wheelArea.addEventListener("wheel", event => {
     event.preventDefault();
     if (running || Math.abs(event.deltaY) < 5) return;
     changeImage(event.deltaY > 0 ? 1 : -1);
@@ -1020,8 +1021,12 @@ observedSections.forEach(function(section){observer.observe(section);});
     }
   });
 
-  // Preload all nine frames so scrolling feels responsive.
-  images.forEach(loadImage);
+  // Preload all nine frames and report missing paths in the browser console.
+  images.forEach((src, i) => {
+    loadImage(src).then(ok => {
+      if (!ok) console.error(`CLEAR image ${i + 1} not found: ${src}`);
+    });
+  });
 })();
 
 </script>
