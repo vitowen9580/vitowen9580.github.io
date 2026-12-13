@@ -261,19 +261,19 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 }
 
 
-/* CLEAR Detection viewer: faster wipe for continuous wheel navigation */
+/* CLEAR Detection viewer: slower wipe for continuous wheel navigation */
 #clearDetectionGallery {
   width: 100%;
   aspect-ratio: 16 / 9;
   cursor: ns-resize;
 }
 
-/* Keep REAL and Screw timing unchanged; speed up CLEAR only. */
+/* Keep REAL and Screw timing unchanged; adjust CLEAR only. */
 #clearDetectionGallery.animating .wipe-next {
-  animation-duration: 0.55s;
+  animation-duration: 1s;
 }
 #clearDetectionGallery.animating .wipe-line {
-  animation-duration: 0.55s;
+  animation-duration: 1s;
 }
 #clearDetectionGallery .wipe-current,
 #clearDetectionGallery .wipe-next img {
@@ -312,7 +312,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <div class="layout">
 <aside class="sidebar">
   <div class="profile">
-    <img class="profile-photo" src="./IMG_97503.JPG" alt="Jian-Wen Chen">
+    <img class="profile-photo" src="./IMG_9750.JPG" alt="Jian-Wen Chen">
     <h1>Jian-Wen Chen</h1><p class="nickname">Vito</p>
     <p class="role">Ph.D. Candidate</p>
     <p class="affiliation">Department of Computer Science<br>National Tsing Hua University</p>
@@ -943,7 +943,7 @@ const observer=new IntersectionObserver(function(entries){
 observedSections.forEach(function(section){observer.observe(section);});
 
 
-// CLEAR Detection: wheel-controlled, REAL-style timed wipe cycle.
+// CLEAR Detection: autoplay cycle with optional wheel-controlled direction changes.
 (function initCLEARDetectionScroll() {
   const gallery = document.getElementById("clearDetectionGallery");
   const label = document.getElementById("clearDetectionLabel");
@@ -960,8 +960,8 @@ observedSections.forEach(function(section){observer.observe(section);});
     return;
   }
 
-  const duration = 550;
-  const pause = 0;
+  const duration = 1000;
+  const pause = 1000;
   const wheelStep = 45;
   let index = 0;
   let wheelRemainder = 0;
@@ -1010,8 +1010,11 @@ observedSections.forEach(function(section){observer.observe(section);});
       index = nextIndex;
       running = false;
 
-      // Like REAL, continue through setTimeout after the wipe completes.
-      if (pendingSteps !== 0) window.setTimeout(cycle, pause);
+      // Autoplay like REAL; wheel input can queue forward/backward steps.
+      window.setTimeout(() => {
+        if (pendingSteps === 0) pendingSteps = 1;
+        cycle();
+      }, pause);
     }, duration);
   }
 
@@ -1044,11 +1047,13 @@ observedSections.forEach(function(section){observer.observe(section);});
     }
   });
 
-  // Preload all six files and report missing paths in the browser console.
+  // Preload all six files, then start the automatic loop.
   Promise.all(images.map(loadImage)).then(results => {
     results.forEach((ok, i) => {
       if (!ok) console.error(`CLEAR Detection image ${i + 1} not found: ${images[i]}`);
     });
+    pendingSteps = 1;
+    window.setTimeout(cycle, pause);
   });
 })();
 </script>
