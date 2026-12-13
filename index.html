@@ -18,6 +18,13 @@ a{color:var(--accent-dark);text-decoration:none}a:hover{text-decoration:underlin
 .profile h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;margin:0 0 5px;letter-spacing:-.4px}
 .nickname{color:var(--accent);font-size:17px;margin:0 0 16px}.role{font-weight:650;margin:0;font-size:16px}.affiliation{color:var(--muted);font-size:14px;line-height:1.5;margin:2px 0 17px}
 .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-size:13px}
+.sidebar-links{margin:22px 4px 0;padding-top:18px;border-top:1px solid var(--line)}
+.sidebar-social{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sidebar-social a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:9px;color:var(--accent-dark);font-size:12px;font-weight:650;background:#fff;box-shadow:0 2px 5px rgba(44,30,48,.07);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.sidebar-social a:hover{background:var(--accent-soft);transform:translateY(-2px);box-shadow:0 4px 9px rgba(44,30,48,.12);text-decoration:none}
+.cv-download{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 14px;border-radius:9px;background:linear-gradient(180deg,#806783 0%,#604764 100%);color:#fff;font-size:13px;font-weight:700;box-shadow:0 3px 0 #49354d,0 5px 10px rgba(44,30,48,.16),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .18s ease,box-shadow .18s ease}
+.cv-download:hover{transform:translateY(-1px);box-shadow:0 4px 0 #49354d,0 7px 12px rgba(44,30,48,.18);text-decoration:none}
+.cv-download:active{transform:translateY(2px);box-shadow:0 1px 0 #49354d,0 2px 5px rgba(44,30,48,.14)}
 .nav{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:12px;color:#403b45;padding:10px 13px;border-radius:12px;font-weight:550;transition:background .18s ease,color .18s ease}.nav a:hover,.nav a.active{background:var(--accent-soft);color:var(--accent-dark);text-decoration:none}.nav .symbol{width:22px;text-align:center;color:var(--accent)}
 main{min-width:0;padding:48px 0 80px}.intro{padding:4px 0 22px;border-bottom:1px solid var(--line);margin-bottom:34px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:750;margin:0 0 7px}.intro h2{font-size:clamp(27px,4vw,37px);line-height:1.2;margin:0 0 12px}.intro p{color:var(--muted);font-size:16px;max-width:760px;margin:0}
 section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;margin:0 0 18px;line-height:1.25;color:#302a38}section h3{margin:22px 0 10px;font-size:18px}p{margin-top:0}
@@ -31,6 +38,26 @@ section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;f
 .paper-media img,.project-media img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
 .paper-media:hover img,.project-media:hover img{transform:scale(1.10)}
 .paper-content,.project-content{min-width:0}.paper-title,.project-title{font-weight:700;line-height:1.45;margin:0 0 8px}.authors{color:var(--muted);font-size:14px;margin:0 0 5px}.venue{color:var(--accent-dark);font-size:13px;font-weight:650;margin:0}.project-meta{color:var(--muted);font-size:13px;margin:0 0 8px}.project-content p:last-child{margin-bottom:0}
+/* Green 3D badges for publication venues and funded-project details */
+.venue,
+.project-meta {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #e2f5e9 0%, #b9dfc8 100%);
+  border: 1px solid #9bc9aa;
+  color: #236341;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  box-shadow:
+    0 3px 0 #83b697,
+    0 4px 8px rgba(35, 99, 65, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.paper-links a{border:1px solid #d8e5e0;padding:5px 14px;border-radius:7px;color:#397c6c;font-size:13px}.paper-links a:hover{background:#f1f8f5;text-decoration:none}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small-card{border:1px solid var(--line);border-radius:13px;padding:15px 17px}.small-card h3{margin:0 0 7px;font-size:16px}.small-card p{color:var(--muted);font-size:14px;margin:0}.note{background:#fbf8fb;border-left:3px solid var(--accent);padding:12px 15px;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
@@ -316,7 +343,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     <h1>Jian-Wen Chen</h1><p class="nickname">Vito</p>
     <p class="role">Ph.D. Candidate</p>
     <p class="affiliation">Department of Computer Science<br>National Tsing Hua University</p>
-    <div class="contact-links"><a href="mailto:vito9580@gapp.nthu.edu.tw">Email</a><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/vitowen9580" target="_blank" rel="noopener">GitHub</a></div>
   </div>
   <nav class="nav">
     <a class="active" href="#about"><span class="symbol">◉</span>About Me</a>
@@ -330,6 +356,16 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     <a href="#awards"><span class="symbol">☆</span>Awards & Services</a>
     <a href="#cv"><span class="symbol">⇩</span>CV & Contact</a>
   </nav>
+  <div class="sidebar-links" aria-label="External profiles and CV">
+    <div class="sidebar-social">
+      <a href="mailto:vito9580@gapp.nthu.edu.tw" aria-label="Email">Email</a>
+      <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">Scholar</a>
+      <a href="https://github.com/vitowen9580" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+    </div>
+    <a class="cv-download" href="./CV_Jian-Wen_Chen.pdf" download>
+      <span aria-hidden="true">⇩</span> Download CV
+    </a>
+  </div>
 </aside>
 <main>
 <header class="intro" id="about"><p class="eyebrow">Academic Homepage</p><h2>Welcome!</h2><p>I am Jian-Wen Chen (Vito), a Ph.D. candidate in the Department of Computer Science at National Tsing Hua University. My research focuses on robust perception, efficient computing, and multimodal reasoning with AI.</p></header>
@@ -765,7 +801,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   <div class="timeline-item"><div class="date">Mar. 23, 2022</div><div><p class="item-title">Invited Research Talk (Online)</p><p class="item-subtitle">Department of Applied Informatics, Silesian University of Technology</p><p>“An Automatic Bleeding-Rank System for Transurethral Resection of the Prostate Surgery Videos Using Machine Learning.”</p></div></div>
 </div></section>
 <section id="awards"><h2>Awards &amp; Academic Services</h2><div class="small-card"><h3>Awards &amp; Honors</h3><p><strong>Best Presenter</strong> — 12th International Conference on Engineering Mathematics and Physics (ICEMP), Malaysia, July 5, 2024.</p></div><div class="small-card" style="margin-top:12px"><h3>Academic Community Services — Journal Reviewer</h3><p>Computers and Electronics in Agriculture (2025); IEEE Transactions on Instrumentation and Measurement (2025–2026); Applied Soft Computing (2026); Expert Systems with Applications (2026); Neurocomputing (2026).</p></div></section>
-<section id="cv"><h2>CV &amp; Contact</h2><p>For a full overview of my academic background, publications, and research experience, please contact me by email.</p><p><strong>Email:</strong> <a href="mailto:vito9580@gapp.nthu.edu.tw">vito9580@gapp.nthu.edu.tw</a></p><p><strong>GitHub:</strong> <a href="https://github.com/vitowen9580" target="_blank" rel="noopener">github.com/vitowen9580</a></p><p class="note">To add a downloadable CV, upload your PDF to this repository (for example, CV_Jian-Wen_Chen.pdf), then add a link here.</p></section>
+<section id="cv"><h2>CV &amp; Contact</h2><p>For a full overview of my academic background, publications, and research experience, please contact me by email.</p><p><strong>Email:</strong> <a href="mailto:vito9580@gapp.nthu.edu.tw">vito9580@gapp.nthu.edu.tw</a></p><p><strong>GitHub:</strong> <a href="https://github.com/vitowen9580" target="_blank" rel="noopener">github.com/vitowen9580</a></p><p class="note">Download the full CV using the button in the left sidebar.</p></section>
 <footer><p>© <span id="year"></span> Jian-Wen Chen (Vito). All rights reserved.</p><a href="#about">Back to top ↑</a></footer>
 </main>
 </div>
