@@ -260,106 +260,22 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   }
 }
 
-  // CLEAR: Haze -> Rain -> Snow
-(function initCLEARCarousel() {
 
-  const viewer = document.getElementById("clearViewer");
-  if (!viewer) return;
-
-  const weather = [
-    {
-      name: "Haze",
-      detectionDegraded: "./image/Detection (Degraded)_haze.png",
-      detectionOurs: "./image/Detection (Ours)_haze.png",
-      segInput: "./image/Degraded_Input_haze.png",
-      segDegraded: "./image/Segmentation (Degraded)_haze.png",
-      segOurs: "./image/Segmentation (Ours)_haze.png"
-    },
-    {
-      name: "Rain",
-      detectionDegraded: "./image/Detection (Degraded)_rain.png",
-      detectionOurs: "./image/Detection (Ours)_rain.png",
-      segInput: "./image/Degraded_Input_rain.png",
-      segDegraded: "./image/Segmentation (Degraded)_rain.png",
-      segOurs: "./image/Segmentation (Ours)_rain.png"
-    },
-    {
-      name: "Snow",
-      detectionDegraded: "./image/Detection (Degraded)_snow.png",
-      detectionOurs: "./image/Detection (Ours)_snow.png",
-      segInput: "./image/Degraded_Input_snow.png",
-      segDegraded: "./image/Segmentation (Degraded)_snow.png",
-      segOurs: "./image/Segmentation (Ours)_snow.png"
-    }
-  ];
-
-  let currentIndex = 0;
-
-  const elements = {
-    name: document.getElementById("clearWeatherName"),
-    detectionDegraded: document.getElementById("clearDetectionDegraded"),
-    detectionOurs: document.getElementById("clearDetectionOurs"),
-    segInput: document.getElementById("clearSegInput"),
-    segDegraded: document.getElementById("clearSegDegraded"),
-    segOurs: document.getElementById("clearSegOurs")
-  };
-
-  function showWeather(index) {
-    currentIndex = (index + weather.length) % weather.length;
-    const item = weather[currentIndex];
-
-    elements.name.textContent = item.name;
-
-    elements.detectionDegraded.src = item.detectionDegraded;
-    elements.detectionOurs.src = item.detectionOurs;
-    elements.segInput.src = item.segInput;
-    elements.segDegraded.src = item.segDegraded;
-    elements.segOurs.src = item.segOurs;
-
-    Object.keys(elements).forEach(key => {
-      if (key !== "name") {
-        elements[key].alt = `${key} - ${item.name}`;
-      }
-    });
-
-    document.querySelectorAll(".clear-dot").forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentIndex);
-    });
-  }
-
-  document.getElementById("clearPrev").addEventListener("click", () => {
-    showWeather(currentIndex - 1);
-  });
-
-  document.getElementById("clearNext").addEventListener("click", () => {
-    showWeather(currentIndex + 1);
-  });
-
-  // Mouse wheel switches weather only when hovering over the CLEAR viewer.
-  viewer.addEventListener("wheel", event => {
-    if (Math.abs(event.deltaY) < 10) return;
-
-    event.preventDefault();
-
-    if (event.deltaY > 0) {
-      showWeather(currentIndex + 1);
-    } else {
-      showWeather(currentIndex - 1);
-    }
-  }, { passive: false });
-
-  // Click the indicators to switch weather.
-  document.querySelectorAll(".clear-dot").forEach(dot => {
-    dot.addEventListener("click", () => {
-      showWeather(Number(dot.dataset.index));
-    });
-  });
-
-  showWeather(0);
-
-})();
-  
-</style>
+/* CLEAR Detection viewer: same left-column presentation as REAL */
+#clearDetectionGallery {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  cursor: ns-resize;
+}
+#clearDetectionGallery .wipe-current,
+#clearDetectionGallery .wipe-next img {
+  object-fit: contain;
+}
+#clearDetectionLabel {
+  min-height: 20px;
+  margin: 0 0 9px;
+}
+ </style>
 </head>
 <body>
 <div class="layout">
@@ -1005,6 +921,109 @@ const observer=new IntersectionObserver(function(entries){
   entries.forEach(function(entry){if(entry.isIntersecting){navLinks.forEach(function(link){link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id);});}});
 },{rootMargin:"-25% 0px -65% 0px"});
 observedSections.forEach(function(section){observer.observe(section);});
+
+
+// CLEAR Detection: scroll through Input -> Detection (Degraded) -> Detection (Ours)
+// in Haze, Rain, and Snow order. Uses the same bottom-to-top wipe as REAL.
+(function initCLEARDetectionScroll() {
+  const gallery = document.getElementById("clearDetectionGallery");
+  if (!gallery) return;
+
+  const current = gallery.querySelector(".wipe-current");
+  const next = gallery.querySelector(".wipe-next img");
+  const label = document.getElementById("clearDetectionLabel");
+  if (!current || !next || !label) return;
+
+  const images = (gallery.dataset.images || "")
+    .split(",")
+    .map(path => path.trim())
+    .filter(Boolean);
+
+  const labels = [
+    "Haze · Input",
+    "Haze · Detection (Degraded)",
+    "Haze · Detection (Ours)",
+    "Rain · Input",
+    "Rain · Detection (Degraded)",
+    "Rain · Detection (Ours)",
+    "Snow · Input",
+    "Snow · Detection (Degraded)",
+    "Snow · Detection (Ours)"
+  ];
+
+  if (images.length !== labels.length) {
+    console.error("CLEAR: expected 9 image paths, found", images.length);
+    return;
+  }
+
+  let index = 0;
+  let running = false;
+  const duration = 2200;
+
+  function loadImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => {
+        console.error("CLEAR image failed to load:", src);
+        resolve(false);
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) resolve(true);
+    });
+  }
+
+  async function changeImage(direction) {
+    if (running) return;
+    const nextIndex = (index + direction + images.length) % images.length;
+    running = true;
+
+    const loaded = await loadImage(images[nextIndex]);
+    if (!loaded) {
+      running = false;
+      return;
+    }
+
+    next.src = images[nextIndex];
+    gallery.classList.remove("animating");
+    void gallery.offsetWidth;
+
+    requestAnimationFrame(() => {
+      gallery.classList.add("animating");
+    });
+
+    window.setTimeout(() => {
+      current.src = images[nextIndex];
+      current.alt = labels[nextIndex];
+      label.textContent = labels[nextIndex];
+      gallery.classList.remove("animating");
+      index = nextIndex;
+      running = false;
+    }, duration);
+  }
+
+  // Scroll down = next stage; scroll up = previous stage.
+  gallery.addEventListener("wheel", event => {
+    event.preventDefault();
+    if (running || Math.abs(event.deltaY) < 5) return;
+    changeImage(event.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+
+  // Keyboard fallback when the gallery is focused.
+  gallery.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      event.preventDefault();
+      changeImage(1);
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      changeImage(-1);
+    }
+  });
+
+  // Preload all nine frames so scrolling feels responsive.
+  images.forEach(loadImage);
+})();
+
 </script>
 </body>
 </html>
