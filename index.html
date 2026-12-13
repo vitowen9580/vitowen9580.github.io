@@ -261,11 +261,19 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 }
 
 
-/* CLEAR Detection viewer: same left-column presentation as REAL */
+/* CLEAR Detection viewer: faster wipe for continuous wheel navigation */
 #clearDetectionGallery {
   width: 100%;
   aspect-ratio: 16 / 9;
   cursor: ns-resize;
+}
+
+/* Keep REAL and Screw timing unchanged; speed up CLEAR only. */
+#clearDetectionGallery.animating .wipe-next {
+  animation-duration: 0.55s;
+}
+#clearDetectionGallery.animating .wipe-line {
+  animation-duration: 0.55s;
 }
 #clearDetectionGallery .wipe-current,
 #clearDetectionGallery .wipe-next img {
@@ -947,9 +955,9 @@ observedSections.forEach(function(section){observer.observe(section);});
   let queue = [];
   let processing = false;
 
-  const duration = 2200;
-  const wheelStep = 60;
-  const maxQueuedSteps = 12;
+  const duration = 550;
+  const wheelStep = 35;
+  const maxQueuedSteps = 24;
 
   function loadImage(src) {
     return new Promise(resolve => {
@@ -1009,7 +1017,7 @@ observedSections.forEach(function(section){observer.observe(section);});
   }
 
   // Keep accumulating wheel movement while an animation is running.
-  // Each 60px of wheel movement queues one image transition.
+  // Each 35px of wheel movement queues one image transition.
   media.addEventListener("wheel", event => {
     event.preventDefault();
 
