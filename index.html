@@ -312,7 +312,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <div class="layout">
 <aside class="sidebar">
   <div class="profile">
-    <img class="profile-photo" src="./IMG_97502.JPG" alt="Jian-Wen Chen">
+    <img class="profile-photo" src="./IMG_9750.JPG" alt="Jian-Wen Chen">
     <h1>Jian-Wen Chen</h1><p class="nickname">Vito</p>
     <p class="role">Ph.D. Candidate</p>
     <p class="affiliation">Department of Computer Science<br>National Tsing Hua University</p>
@@ -943,28 +943,30 @@ const observer=new IntersectionObserver(function(entries){
 observedSections.forEach(function(section){observer.observe(section);});
 
 
-// CLEAR Detection: wheel-controlled sequence using the same timed wipe cycle.
+// CLEAR Detection: wheel-controlled, REAL-style timed wipe cycle.
 (function initCLEARDetectionScroll() {
-  const media = document.getElementById("clearDetectionMedia");
   const gallery = document.getElementById("clearDetectionGallery");
   const label = document.getElementById("clearDetectionLabel");
-  if (!media || !gallery || !label) return;
+  if (!gallery || !label) return;
 
   const current = gallery.querySelector(".wipe-current");
   const next = gallery.querySelector(".wipe-next img");
-  const images = (gallery.dataset.images || "").split(",").map(path => path.trim()).filter(Boolean);
+  const images = (gallery.dataset.images || "")
+    .split(",").map(path => path.trim()).filter(Boolean);
+  // Each task has a degraded image followed by its restored result.
   const stages = ["dehaze", "dehaze", "derain", "derain", "desnow", "desnow"];
   if (!current || !next || images.length !== 6) {
-    console.error("CLEAR Detection: expected six image paths and valid gallery elements.");
+    console.error("CLEAR Detection: expected six ordered images.");
     return;
   }
 
+  const duration = 550;
+  const pause = 0;
+  const wheelStep = 45;
   let index = 0;
   let wheelRemainder = 0;
   let pendingSteps = 0;
   let running = false;
-  const duration = 550;
-  const wheelStep = 35;
 
   function loadImage(src) {
     return new Promise(resolve => {
@@ -979,17 +981,19 @@ observedSections.forEach(function(section){observer.observe(section);});
     });
   }
 
+  // Same sequence as REAL: prepare image -> start wipe -> update after duration.
   async function cycle() {
     if (running || pendingSteps === 0) return;
     running = true;
+
     const direction = pendingSteps > 0 ? 1 : -1;
     pendingSteps -= direction;
     const nextIndex = (index + direction + images.length) % images.length;
-
     const loaded = await loadImage(images[nextIndex]);
+
     if (!loaded) {
       running = false;
-      if (pendingSteps !== 0) setTimeout(cycle, 0);
+      if (pendingSteps !== 0) window.setTimeout(cycle, 0);
       return;
     }
 
@@ -998,48 +1002,55 @@ observedSections.forEach(function(section){observer.observe(section);});
     void gallery.offsetWidth;
     requestAnimationFrame(() => gallery.classList.add("animating"));
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       current.src = images[nextIndex];
       current.alt = `CLEAR ${stages[nextIndex]} object detection`;
       label.textContent = stages[nextIndex];
       gallery.classList.remove("animating");
       index = nextIndex;
       running = false;
-      if (pendingSteps !== 0) setTimeout(cycle, 0);
+
+      // Like REAL, continue through setTimeout after the wipe completes.
+      if (pendingSteps !== 0) window.setTimeout(cycle, pause);
     }, duration);
   }
 
-  media.addEventListener("wheel", event => {
+  function requestStep(direction) {
+    pendingSteps = Math.max(-24, Math.min(24, pendingSteps + direction));
+    if (!running) window.setTimeout(cycle, 0);
+  }
+
+  // Listen directly on the image viewer so wheel input is reliably captured.
+  gallery.addEventListener("wheel", event => {
     event.preventDefault();
     wheelRemainder += event.deltaY;
     while (wheelRemainder >= wheelStep) {
-      pendingSteps = Math.min(24, pendingSteps + 1);
+      requestStep(1);
       wheelRemainder -= wheelStep;
     }
     while (wheelRemainder <= -wheelStep) {
-      pendingSteps = Math.max(-24, pendingSteps - 1);
+      requestStep(-1);
       wheelRemainder += wheelStep;
     }
-    if (!running && pendingSteps !== 0) setTimeout(cycle, 0);
   }, { passive: false });
 
   gallery.addEventListener("keydown", event => {
     if (event.key === "ArrowDown" || event.key === "ArrowRight") {
       event.preventDefault();
-      pendingSteps = Math.min(24, pendingSteps + 1);
-      if (!running) setTimeout(cycle, 0);
+      requestStep(1);
     } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
       event.preventDefault();
-      pendingSteps = Math.max(-24, pendingSteps - 1);
-      if (!running) setTimeout(cycle, 0);
+      requestStep(-1);
     }
   });
 
-  images.forEach((src, i) => loadImage(src).then(ok => {
-    if (!ok) console.error(`CLEAR Detection image ${i + 1} not found: ${src}`);
-  }));
+  // Preload all six files and report missing paths in the browser console.
+  Promise.all(images.map(loadImage)).then(results => {
+    results.forEach((ok, i) => {
+      if (!ok) console.error(`CLEAR Detection image ${i + 1} not found: ${images[i]}`);
+    });
+  });
 })();
-
 </script>
 </body>
 </html>
