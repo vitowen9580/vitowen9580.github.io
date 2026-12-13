@@ -125,6 +125,22 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   position: relative;
   overflow: hidden;
 }
+  .screw-title {
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.screw-stage-label {
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+  margin: 6px 0 0;
+  color: var(--accent-dark);
+  min-height: 20px;
+}
 </style>
 </head>
 <body>
@@ -233,52 +249,48 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <article class="paper screw-paper">
   <div class="paper-media screw-wipe-media"
        aria-label="Three screw samples showing input, restored results, and anomaly score maps">
-
-    <div class="screw-three-grid">
-
-      <!-- Screw 1 -->
-      <div class="screw-sample">
-        <p class="screw-wipe-label">Screw 1 — Input</p>
-        <div class="screw-wipe-gallery"
-             data-images="./image/1.png,./image/2.png,./image/3.png"
-             data-labels="Input,Restored,Anomaly Score Map">
-          <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
-          <div class="wipe-next">
-            <img src="./image/2.png" alt="">
-          </div>
-          <div class="wipe-line" aria-hidden="true"></div>
-        </div>
+  <div class="screw-three-grid">
+  
+    <!-- Screw 1 -->
+    <div class="screw-sample">
+      <p class="screw-title">Screw 1</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/1.png,./image/2.png,./image/3.png"
+           data-labels="Input,Restored,Anomaly Score Map">
+        <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
+        <div class="wipe-next"><img src="./image/2.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
       </div>
-
-      <!-- Screw 2 -->
-      <div class="screw-sample">
-        <p class="screw-wipe-label">Screw 2 — Input</p>
-        <div class="screw-wipe-gallery"
-             data-images="./image/4.png,./image/5.png,./image/6.png"
-             data-labels="Input,Restored,Anomaly Score Map">
-          <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
-          <div class="wipe-next">
-            <img src="./image/5.png" alt="">
-          </div>
-          <div class="wipe-line" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <!-- Screw 3 -->
-      <div class="screw-sample">
-        <p class="screw-wipe-label">Screw 3 — Input</p>
-        <div class="screw-wipe-gallery"
-             data-images="./image/7.png,./image/8.png,./image/9.png"
-             data-labels="Input,Restored,Anomaly Score Map">
-          <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
-          <div class="wipe-next">
-            <img src="./image/8.png" alt="">
-          </div>
-          <div class="wipe-line" aria-hidden="true"></div>
-        </div>
-      </div>
-
+      <p class="screw-stage-label">Input</p>
     </div>
+  
+    <!-- Screw 2 -->
+    <div class="screw-sample">
+      <p class="screw-title">Screw 2</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/4.png,./image/5.png,./image/6.png"
+           data-labels="Input,Restored,Anomaly Score Map">
+        <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
+        <div class="wipe-next"><img src="./image/5.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+  
+    <!-- Screw 3 -->
+    <div class="screw-sample">
+      <p class="screw-title">Screw 3</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/7.png,./image/8.png,./image/9.png"
+           data-labels="Input,Restored,Anomaly Score Map">
+        <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
+        <div class="wipe-next"><img src="./image/8.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+  
+  </div>
   </div>
 
   <div class="paper-content">
@@ -373,7 +385,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     gallery,
     current: gallery.querySelector(".wipe-current"),
     next: gallery.querySelector(".wipe-next img"),
-    label: gallery.parentElement.querySelector(".screw-wipe-label"),
+    label: gallery.parentElement.querySelector(".screw-stage-label"),
     images: gallery.dataset.images.split(",").map(s => s.trim()),
     labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score Map")
       .split(",").map(s => s.trim()),
@@ -436,8 +448,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
         sample.current.alt =
           `Screw ${sample.number} ${sample.labels[nextIndex]}`;
 
-        sample.label.textContent =
-          `Screw ${sample.number} — ${sample.labels[nextIndex]}`;
+        sample.label.textContent = sample.labels[nextIndex];
 
         sample.gallery.classList.remove("animating");
         sample.index = nextIndex;
