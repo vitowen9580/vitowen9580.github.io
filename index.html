@@ -96,7 +96,35 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   object-fit: contain;
   display: block;
 }
+.screw-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
 
+.screw-sample {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screw-sample .screw-wipe-label {
+  width: 100%;
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.screw-sample .screw-wipe-gallery {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+}
 </style>
 </head>
 <body>
