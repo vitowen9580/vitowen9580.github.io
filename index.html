@@ -454,89 +454,47 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 
 </article>
   
-<article class="paper clear-paper">
+<article class="paper">
 
-  <div class="clear-viewer" id="clearViewer">
+  <div class="paper-media screw-wipe-media"
+       aria-label="CLEAR object detection results">
 
-    <!-- Weather navigation -->
-    <div class="clear-nav">
-      <button type="button" class="clear-arrow" id="clearPrev" aria-label="Previous weather">
-        &#10094;
-      </button>
+    <p class="screw-wipe-label" id="clearDetectionLabel">
+      Haze · Input
+    </p>
 
-      <div class="clear-weather-name" id="clearWeatherName">Haze</div>
+    <div class="screw-wipe-gallery"
+         id="clearDetectionGallery"
+         data-images="
+           ./images/Degraded_Input_haze.png,
+           ./images/Detection%20(Degraded)_haze.png,
+           ./images/Detection%20(Ours)_haze.png,
+           ./images/Degraded_Input_rain.png,
+           ./images/Detection%20(Degraded)_rain.png,
+           ./images/Detection%20(Ours)_rain.png,
+           ./images/Degraded_Input_snow.png,
+           ./images/Detection%20(Degraded)_snow.png,
+           ./images/Detection%20(Ours)_snow.png
+         "
+         role="button"
+         tabindex="0"
+         aria-label="Scroll to change CLEAR detection results">
 
-      <button type="button" class="clear-arrow" id="clearNext" aria-label="Next weather">
-        &#10095;
-      </button>
-    </div>
+      <img class="wipe-current"
+           src="./images/Degraded_Input_haze.png"
+           alt="Haze Input">
 
-    <!-- Object Detection -->
-    <div class="clear-section">
-      <h4>Object Detection</h4>
-
-      <div class="clear-detection-grid">
-        <div class="clear-result">
-          <p>Detection (Degraded)</p>
-          <img id="clearDetectionDegraded"
-               src="./images/Detection%20(Degraded)_haze.png"
-               alt="Detection Degraded Haze"
-               onclick="openLightbox(this)">
-        </div>
-
-        <div class="clear-result">
-          <p>Detection (Ours)</p>
-          <img id="clearDetectionOurs"
-               src="./images/Detection%20(Ours)_haze.png"
-               alt="Detection Ours Haze"
-               onclick="openLightbox(this)">
-        </div>
+      <div class="wipe-next">
+        <img src="./images/Detection%20(Degraded)_haze.png" alt="">
       </div>
+
+      <div class="wipe-line" aria-hidden="true"></div>
+
     </div>
-
-    <!-- Semantic Segmentation -->
-    <div class="clear-section">
-      <h4>Semantic Segmentation</h4>
-
-      <div class="clear-segmentation-grid">
-        <div class="clear-result">
-          <p>Degraded Input</p>
-          <img id="clearSegInput"
-               src="./images/Degraded_Input_haze.png"
-               alt="Degraded Input Haze"
-               onclick="openLightbox(this)">
-        </div>
-
-        <div class="clear-result">
-          <p>Segmentation (Degraded)</p>
-          <img id="clearSegDegraded"
-               src="./images/Segmentation%20(Degraded)_haze.png"
-               alt="Segmentation Degraded Haze"
-               onclick="openLightbox(this)">
-        </div>
-
-        <div class="clear-result">
-          <p>Segmentation (Ours)</p>
-          <img id="clearSegOurs"
-               src="./images/Segmentation%20(Ours)_haze.png"
-               alt="Segmentation Ours Haze"
-               onclick="openLightbox(this)">
-        </div>
-      </div>
-    </div>
-
-    <!-- Weather indicators -->
-    <div class="clear-indicators">
-      <span class="clear-dot active" data-index="0"></span>
-      <span class="clear-dot" data-index="1"></span>
-      <span class="clear-dot" data-index="2"></span>
-      <span class="clear-hint">Scroll or use arrows to switch weather</span>
-    </div>
-
   </div>
 
-  <!-- Paper information -->
   <div class="paper-content">
+
     <p class="paper-title">
       CLEAR: Closed-loop error-aware restoration for unpaired all-in-one bad-weather removal
     </p>
@@ -552,6 +510,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     <div class="paper-links">
       <a href="#" aria-label="CLEAR paper link">Paper</a>
     </div>
+
   </div>
 
 </article>
