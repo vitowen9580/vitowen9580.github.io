@@ -33,7 +33,9 @@ a{color:var(--accent-dark);text-decoration:none}a:hover{text-decoration:underlin
 .nav{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:12px;color:#403b45;padding:10px 13px;border-radius:12px;font-weight:550;transition:background .18s ease,color .18s ease}.nav a:hover,.nav a.active{background:var(--accent-soft);color:var(--accent-dark);text-decoration:none}.nav .symbol{width:22px;text-align:center;color:var(--accent)}
 main{min-width:0;padding:48px 0 80px}.intro{padding:4px 0 22px;border-bottom:1px solid var(--line);margin-bottom:34px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:750;margin:0 0 7px}.intro h2{font-size:clamp(27px,4vw,37px);line-height:1.2;margin:0 0 12px}.intro p{color:var(--muted);font-size:16px;max-width:760px;margin:0}
 section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;margin:0 0 18px;line-height:1.25;color:#302a38}section h3{margin:22px 0 10px;font-size:18px}p{margin-top:0}
-.timeline{display:grid;gap:18px}.timeline-item{display:grid;grid-template-columns:145px minmax(0,1fr);gap:18px;padding-bottom:17px;border-bottom:1px solid var(--line)}.date{color:var(--muted);font-size:13px;font-weight:650}.item-title{font-weight:700;margin:0 0 3px}.item-subtitle{color:var(--muted);font-size:14px;margin:0 0 7px}
+.timeline{display:grid;gap:18px}.timeline-item{display:grid;grid-template-columns:145px minmax(0,1fr);gap:18px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.date{display:inline-block;align-self:start;width:fit-content;max-width:100%;padding:5px 10px;border:1px solid #9bc9aa;border-radius:7px;background:linear-gradient(180deg,#e2f5e9 0%,#b9dfc8 100%);color:#236341;font-size:12px;line-height:1.5;font-weight:700;box-shadow:0 3px 0 #83b697,0 4px 8px rgba(35,99,65,.16),inset 0 1px 0 rgba(255,255,255,.9);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.item-title{font-weight:700;margin:0 0 3px}.item-subtitle{color:var(--muted);font-size:14px;margin:0 0 7px}
 /* Paper and project cards: figure on the left, information on the right */
 .paper-list,.project-grid{display:grid;gap:16px}
 .paper,.project{display:grid;gap:24px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 8px 28px rgba(44,30,48,.06)}
@@ -358,7 +360,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 .clear-detection-label { min-height: 18px; }
  
 /* Awards and academic services: date-first timeline layout */
-.section-date { color: #397c78; }
+.section-date { color: #236341; }
 .service-heading { color: #2f8a59; margin-top: 18px; }
 .service-timeline .timeline-item { padding-bottom: 12px; }
 
@@ -857,10 +859,6 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     <div class="timeline-item"><div class="date section-date">2026</div><div><p class="item-title">Neurocomputing</p></div></div>
     <div class="timeline-item"><div class="date section-date">2025–2026</div><div><p class="item-title">IEEE Transactions on Instrumentation and Measurement</p></div></div>
     <div class="timeline-item"><div class="date section-date">2025</div><div><p class="item-title">Computers and Electronics in Agriculture</p></div></div>
-  </div>
-  <h3 class="service-heading">Conference Reviewer</h3>
-  <div class="timeline service-timeline">
-    <p class="item-subtitle">Conference reviewing activities will be listed here.</p>
   </div>
 </section>
 <section id="cv"><h2>CV &amp; Contact</h2><p>For a full overview of my academic background, publications, and research experience, please contact me by email.</p><p><strong>Email:</strong> <a href="mailto:vito9580@gapp.nthu.edu.tw">vito9580@gapp.nthu.edu.tw</a></p><p><strong>GitHub:</strong> <a href="https://github.com/vitowen9580" target="_blank" rel="noopener">github.com/vitowen9580</a></p><p class="note">Download the full CV using the button in the left sidebar.</p></section>
