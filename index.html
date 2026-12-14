@@ -356,7 +356,13 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 }
 .clear-detection-heading { color: var(--text); }
 .clear-detection-label { min-height: 18px; }
- </style>
+ 
+/* Awards and academic services: date-first timeline layout */
+.section-date { color: #397c78; }
+.service-heading { color: #2f8a59; margin-top: 18px; }
+.service-timeline .timeline-item { padding-bottom: 12px; }
+
+</style>
 </head>
 <body>
 <div class="layout">
@@ -833,7 +839,30 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   <div class="timeline-item"><div class="date">Jan. 24, 2024</div><div><p class="item-title">Invited Research Talk</p><p class="item-subtitle">School of Computing, Ulster University, UK · Host: Prof. Huiru (Jane) Zheng</p><p>“A Novel Denoising Autoencoder Method for Surface Defect Detection of Screw Products.”</p></div></div>
   <div class="timeline-item"><div class="date">Mar. 23, 2022</div><div><p class="item-title">Invited Research Talk (Online)</p><p class="item-subtitle">Department of Applied Informatics, Silesian University of Technology</p><p>“An Automatic Bleeding-Rank System for Transurethral Resection of the Prostate Surgery Videos Using Machine Learning.”</p></div></div>
 </div></section>
-<section id="awards"><h2>Awards &amp; Academic Services</h2><div class="small-card"><h3>Awards &amp; Honors</h3><p><strong>Best Presenter</strong> — 12th International Conference on Engineering Mathematics and Physics (ICEMP), Malaysia, July 5, 2024.</p></div><div class="small-card" style="margin-top:12px"><h3>Academic Community Services — Journal Reviewer</h3><p>Computers and Electronics in Agriculture (2025); IEEE Transactions on Instrumentation and Measurement (2025–2026); Applied Soft Computing (2026); Expert Systems with Applications (2026); Neurocomputing (2026).</p></div></section>
+<section id="awards">
+  <h2>Awards &amp; Honors</h2>
+  <div class="timeline awards-timeline">
+    <div class="timeline-item">
+      <div class="date section-date">Jul. 5, 2024</div>
+      <div><p class="item-title">Best Presenter</p><p class="item-subtitle">12th International Conference on Engineering Mathematics and Physics (ICEMP), Malaysia.</p></div>
+    </div>
+  </div>
+</section>
+<section id="academic-services">
+  <h2>Academic Services</h2>
+  <h3 class="service-heading">Journal Reviewer</h3>
+  <div class="timeline service-timeline">
+    <div class="timeline-item"><div class="date section-date">2026</div><div><p class="item-title">Expert Systems with Applications</p></div></div>
+    <div class="timeline-item"><div class="date section-date">2026</div><div><p class="item-title">Applied Soft Computing</p></div></div>
+    <div class="timeline-item"><div class="date section-date">2026</div><div><p class="item-title">Neurocomputing</p></div></div>
+    <div class="timeline-item"><div class="date section-date">2025–2026</div><div><p class="item-title">IEEE Transactions on Instrumentation and Measurement</p></div></div>
+    <div class="timeline-item"><div class="date section-date">2025</div><div><p class="item-title">Computers and Electronics in Agriculture</p></div></div>
+  </div>
+  <h3 class="service-heading">Conference Reviewer</h3>
+  <div class="timeline service-timeline">
+    <p class="item-subtitle">Conference reviewing activities will be listed here.</p>
+  </div>
+</section>
 <section id="cv"><h2>CV &amp; Contact</h2><p>For a full overview of my academic background, publications, and research experience, please contact me by email.</p><p><strong>Email:</strong> <a href="mailto:vito9580@gapp.nthu.edu.tw">vito9580@gapp.nthu.edu.tw</a></p><p><strong>GitHub:</strong> <a href="https://github.com/vitowen9580" target="_blank" rel="noopener">github.com/vitowen9580</a></p><p class="note">Download the full CV using the button in the left sidebar.</p></section>
 <footer><p>© <span id="year"></span> Jian-Wen Chen (Vito). All rights reserved.</p><a href="#about">Back to top ↑</a></footer>
 </main>
