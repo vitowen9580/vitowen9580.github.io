@@ -391,7 +391,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
     <p class="affiliation">Department of Computer Science<br>National Tsing Hua University</p>
     <div class="sidebar-links" aria-label="CV and external profiles">
       <div class="sidebar-social">
-        <a href="./CV_Jian-Wen_Chen.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV">
+        <a href="./CV_Jian-Wen_Chen_v2.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV" title="CV">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
           <span class="social-label">CV</span>
         </a>
@@ -462,25 +462,25 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   
 <article class="paper">
 
-  <!-- REAL: Input / Restored image comparison -->
+  <!-- REAL: Input / Mask / Restored image comparison -->
   <div class="paper-media screw-wipe-media"
-       aria-label="REAL input and restored image comparison">
+       aria-label="REAL input, mask, and restored image comparison">
 
     <p class="screw-wipe-label" id="realStageLabel">Input</p>
 
     <div class="screw-wipe-gallery"
          id="realGallery"
-         data-images="./image/real_input.png.png,./image/real_restored.png"
+         data-images="./image/real_input2.png,./image/mask2.png,./image/real_restored2.png"
          role="button"
          tabindex="0"
-         aria-label="Enlarge REAL input and restored images">
+         aria-label="Enlarge REAL input, mask, and restored images">
 
       <img class="wipe-current"
-           src="./image/real_input.png.png"
+           src="./image/real_input2.png"
            alt="Input">
 
       <div class="wipe-next">
-        <img src="./image/real_restored.png" alt="Restored">
+        <img src="./image/mask2.png" alt="Mask">
       </div>
 
       <div class="wipe-line" aria-hidden="true"></div>
@@ -1010,7 +1010,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const images = (gallery.dataset.images || "")
     .split(",").map(path => path.trim());
 
-  const labels = ["Input", "Restored"];
+  const labels = ["Input", "Mask", "Restored"];
   const current = gallery.querySelector(".wipe-current");
   const next = gallery.querySelector(".wipe-next img");
   const label = document.getElementById("realStageLabel");
