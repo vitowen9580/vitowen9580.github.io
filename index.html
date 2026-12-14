@@ -45,25 +45,23 @@ section{margin:0 0 48px}section h2{font-family:Georgia,"Times New Roman",serif;f
 .paper-media img,.project-media img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
 .paper-media:hover img,.project-media:hover img{transform:scale(1.10)}
 .paper-content,.project-content{min-width:0}.paper-title,.project-title{font-weight:700;line-height:1.45;margin:0 0 8px}.authors{color:var(--muted);font-size:14px;margin:0 0 5px}.venue{color:var(--accent-dark);font-size:13px;font-weight:650;margin:0}.project-meta{color:var(--muted);font-size:13px;margin:0 0 8px}.project-content p:last-child{margin-bottom:0}
-/* Green 3D badges for publication venues and funded-project details */
+/* Plain green text for publication venues and funded-project details */
 .venue,
 .project-meta {
-  display: inline-block;
-  width: fit-content;
+  display: block;
+  width: auto;
   max-width: 100%;
-  padding: 5px 11px;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #e2f5e9 0%, #b9dfc8 100%);
-  border: 1px solid #9bc9aa;
-  color: #236341;
-  font-size: 12px;
-  line-height: 1.5;
+  padding: 0;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #2f8a59;
+  font-size: 13px;
+  line-height: 1.7;
   font-weight: 700;
-  box-shadow:
-    0 3px 0 #83b697,
-    0 4px 8px rgba(35, 99, 65, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+  text-shadow: none;
 }
 .paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.paper-links a{border:1px solid #d8e5e0;padding:5px 14px;border-radius:7px;color:#397c6c;font-size:13px}.paper-links a:hover{background:#f1f8f5;text-decoration:none}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small-card{border:1px solid var(--line);border-radius:13px;padding:15px 17px}.small-card h3{margin:0 0 7px;font-size:16px}.small-card p{color:var(--muted);font-size:14px;margin:0}.note{background:#fbf8fb;border-left:3px solid var(--accent);padding:12px 15px;color:var(--muted);font-size:13px}
@@ -364,6 +362,22 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 .service-heading { color: #2f8a59; margin-top: 18px; }
 .service-timeline .timeline-item { padding-bottom: 12px; }
 
+
+/* Final override: all dates, publication venues, and project metadata use plain green text only. */
+.date, .venue, .project-meta {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #2f8a59 !important;
+  font-weight: 700;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -399,7 +413,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.2 1.3-4.2-2.1-5.9-2.5M15 21v-3.4c0-1 .1-1.6-.5-2.2 3.2-.4 6.5-1.6 6.5-7.1 0-1.6-.6-2.9-1.6-3.9.2-.4.7-1.9-.2-3.8 0 0-1.3-.4-4.2 1.6a14.5 14.5 0 0 0-7.6 0C4.5.2 3.2.6 3.2.6c-.9 1.9-.4 3.4-.2 3.8a5.6 5.6 0 0 0-1.6 3.9c0 5.5 3.3 6.7 6.5 7.1-.5.5-.6 1.1-.6 2.2V21"/></svg>
       </a>
     </div>
-    <a class="cv-download" href="./CV_Jian-Wen_Chen.pdf.pdf" download>
+    <a class="cv-download" href="./CV_Jian-Wen_Chen.pdf" download>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
       Download CV
     </a>
