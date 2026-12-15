@@ -597,7 +597,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
       <p class="screw-title">Screw 1</p>
       <div class="screw-wipe-gallery"
            data-images="./image/1.png,./image/2.png,./image/3.png"
-           data-labels="Input,Restored,Anomaly Score Map">
+           data-labels="Input,Restored,Anomaly Score">
         <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
         <div class="wipe-next"><img src="./image/2.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
@@ -610,7 +610,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
       <p class="screw-title">Screw 2</p>
       <div class="screw-wipe-gallery"
            data-images="./image/4.png,./image/5.png,./image/6.png"
-           data-labels="Input,Restored,Anomaly Score Map">
+           data-labels="Input,Restored,Anomaly Score">
         <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
         <div class="wipe-next"><img src="./image/5.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
@@ -623,7 +623,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
       <p class="screw-title">Screw 3</p>
       <div class="screw-wipe-gallery"
            data-images="./image/7.png,./image/8.png,./image/9.png"
-           data-labels="Input,Restored,Anomaly Score Map">
+           data-labels="Input,Restored,Anomaly Score">
         <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
         <div class="wipe-next"><img src="./image/8.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
@@ -1012,7 +1012,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     next: gallery.querySelector(".wipe-next img"),
     label: gallery.parentElement.querySelector(".screw-stage-label"),
     images: gallery.dataset.images.split(",").map(s => s.trim()),
-    labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score Map")
+    labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score")
       .split(",").map(s => s.trim()),
     index: 0,
     number: i + 1
