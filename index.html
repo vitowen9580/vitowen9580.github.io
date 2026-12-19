@@ -535,7 +535,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 
     </div>
 
-    <p class="clear-detection-label" id="clearDetectionLabel">dehaze</p>
+    <p class="clear-detection-label" id="clearDetectionLabel">Dehazing</p>
   </div>
 
   <div class="paper-content">
@@ -1219,7 +1219,7 @@ observedSections.forEach(function(section){observer.observe(section);});
   const images = (gallery.dataset.images || "")
     .split(",").map(path => path.trim()).filter(Boolean);
   // Each task has a degraded image followed by its restored result.
-  const stages = ["dehaze", "dehaze", "derain", "derain", "desnow", "desnow"];
+  const stages = ["Dehazing", "Dehazing", "Deraining", "Deraining", "Desnowing", "Desnowing"];
   if (!current || !next || images.length !== 6) {
     console.error("CLEAR Detection: expected six ordered images.");
     return;
