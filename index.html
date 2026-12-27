@@ -179,6 +179,26 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
   color: var(--ink);
 }
 
+/* Three screw categories are presented one at a time. */
+.screw-category-viewer { display:flex; flex-direction:column; gap:8px; }
+.screw-category-slides { position:relative; width:100%; }
+.screw-category-slide { display:none; }
+.screw-category-slide.active { display:block; animation:screwCategoryFade .22s ease both; }
+.screw-category-title { margin:0 0 8px; text-align:center; font-size:14px; font-weight:800; color:var(--accent-dark); }
+.screw-category-indicator { text-align:center; font-size:11px; font-weight:650; color:var(--muted); }
+.screw-category-slide .screw-three-grid { height:auto; }
+.screw-category-slide .screw-sample { justify-content:flex-start; }
+.screw-category-slide .screw-wipe-gallery { aspect-ratio:1/1; }
+.screw-category-slide .screw-stage-label { font-size:10px; }
+.screw-category-slide .screw-wipe-gallery.animating .wipe-next,
+.screw-category-slide .screw-wipe-gallery.animating .wipe-line { animation-duration:.7s; }
+@keyframes screwCategoryFade { from { opacity:.35; } to { opacity:1; } }
+@media(max-width:650px) {
+  .screw-category-slide .screw-three-grid { gap:5px; }
+  .screw-category-slide .screw-title { font-size:10px; }
+  .screw-category-slide .screw-stage-label { font-size:9px; }
+}
+
 .screw-stage-label {
   font-size: 11px;
   font-weight: 650;
@@ -588,50 +608,125 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 </article>
 
 <article class="paper screw-paper">
-  <div class="paper-media screw-wipe-media"
-       aria-label="Three screw samples showing input, restored results, and anomaly score maps">
+  <div class="paper-media screw-wipe-media screw-category-viewer"
+       aria-label="Three screw categories, each showing three samples with input, restored, and anomaly score results">
+    <div class="screw-category-slides">
+<div class="screw-category-slide active" data-category="1" aria-hidden="false">
+  <p class="screw-category-title">Category 1</p>
   <div class="screw-three-grid">
-  
-    <!-- Screw 1 -->
     <div class="screw-sample">
       <p class="screw-title">Screw 1</p>
       <div class="screw-wipe-gallery"
            data-images="./image/1.png,./image/2.png,./image/3.png"
            data-labels="Input,Restored,Anomaly Score">
-        <img class="wipe-current" src="./image/1.png" alt="Screw 1 Input">
+        <img class="wipe-current" src="./image/1.png" alt="Category 1 Screw 1 Input">
         <div class="wipe-next"><img src="./image/2.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
       </div>
       <p class="screw-stage-label">Input</p>
     </div>
-  
-    <!-- Screw 2 -->
     <div class="screw-sample">
       <p class="screw-title">Screw 2</p>
       <div class="screw-wipe-gallery"
            data-images="./image/4.png,./image/5.png,./image/6.png"
            data-labels="Input,Restored,Anomaly Score">
-        <img class="wipe-current" src="./image/4.png" alt="Screw 2 Input">
+        <img class="wipe-current" src="./image/4.png" alt="Category 1 Screw 2 Input">
         <div class="wipe-next"><img src="./image/5.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
       </div>
       <p class="screw-stage-label">Input</p>
     </div>
-  
-    <!-- Screw 3 -->
     <div class="screw-sample">
       <p class="screw-title">Screw 3</p>
       <div class="screw-wipe-gallery"
            data-images="./image/7.png,./image/8.png,./image/9.png"
            data-labels="Input,Restored,Anomaly Score">
-        <img class="wipe-current" src="./image/7.png" alt="Screw 3 Input">
+        <img class="wipe-current" src="./image/7.png" alt="Category 1 Screw 3 Input">
         <div class="wipe-next"><img src="./image/8.png" alt=""></div>
         <div class="wipe-line" aria-hidden="true"></div>
       </div>
       <p class="screw-stage-label">Input</p>
     </div>
-  
   </div>
+</div>
+<div class="screw-category-slide" data-category="2" aria-hidden="true">
+  <p class="screw-category-title">Category 2</p>
+  <div class="screw-three-grid">
+    <div class="screw-sample">
+      <p class="screw-title">Screw 1</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/10.png,./image/11.png,./image/12.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/10.png" alt="Category 2 Screw 1 Input">
+        <div class="wipe-next"><img src="./image/11.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+    <div class="screw-sample">
+      <p class="screw-title">Screw 2</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/13.png,./image/14.png,./image/15.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/13.png" alt="Category 2 Screw 2 Input">
+        <div class="wipe-next"><img src="./image/14.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+    <div class="screw-sample">
+      <p class="screw-title">Screw 3</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/16.png,./image/17.png,./image/18.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/16.png" alt="Category 2 Screw 3 Input">
+        <div class="wipe-next"><img src="./image/17.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+  </div>
+</div>
+<div class="screw-category-slide" data-category="3" aria-hidden="true">
+  <p class="screw-category-title">Category 3</p>
+  <div class="screw-three-grid">
+    <div class="screw-sample">
+      <p class="screw-title">Screw 1</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/19.png,./image/20.png,./image/21.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/19.png" alt="Category 3 Screw 1 Input">
+        <div class="wipe-next"><img src="./image/20.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+    <div class="screw-sample">
+      <p class="screw-title">Screw 2</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/22.png,./image/23.png,./image/24.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/22.png" alt="Category 3 Screw 2 Input">
+        <div class="wipe-next"><img src="./image/23.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+    <div class="screw-sample">
+      <p class="screw-title">Screw 3</p>
+      <div class="screw-wipe-gallery"
+           data-images="./image/25.png,./image/26.png,./image/27.png"
+           data-labels="Input,Restored,Anomaly Score">
+        <img class="wipe-current" src="./image/25.png" alt="Category 3 Screw 3 Input">
+        <div class="wipe-next"><img src="./image/26.png" alt=""></div>
+        <div class="wipe-line" aria-hidden="true"></div>
+      </div>
+      <p class="screw-stage-label">Input</p>
+    </div>
+  </div>
+</div>
+    </div>
+    <div class="screw-category-indicator" id="screwCategoryIndicator" aria-live="polite">Category 1 / 3</div>
   </div>
 
   <div class="paper-content">
@@ -995,27 +1090,30 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// One screw sample cycles through Input, Restored, and Anomaly Score Map.
-(function initScrewCurtain() {
-  const galleries = Array.from(
-    document.querySelectorAll(".screw-three-grid .screw-wipe-gallery")
-  );
+// Three categories: each category shows three screws synchronously through Input, Restored, and Anomaly Score.
+(function initScrewCategoryCarousel() {
+  const slides = Array.from(document.querySelectorAll(".screw-category-slide"));
+  const indicator = document.getElementById("screwCategoryIndicator");
+  if (!slides.length) return;
 
-  if (galleries.length === 0) return;
+  const duration = 700; // faster image transition
+  const pause = 450;    // shorter hold between stages
+  const categoryPause = 350;
+  let categoryIndex = 0;
+  let stageIndex = 0;
+  let busy = false;
 
-  const duration = 2200;
-  const pause = 1000;
-
-  const samples = galleries.map((gallery, i) => ({
-    gallery,
-    current: gallery.querySelector(".wipe-current"),
-    next: gallery.querySelector(".wipe-next img"),
-    label: gallery.parentElement.querySelector(".screw-stage-label"),
-    images: gallery.dataset.images.split(",").map(s => s.trim()),
-    labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score")
-      .split(",").map(s => s.trim()),
-    index: 0,
-    number: i + 1
+  const categories = slides.map((slide, category) => ({
+    slide,
+    galleries: Array.from(slide.querySelectorAll(".screw-wipe-gallery")).map((gallery, sample) => ({
+      gallery,
+      current: gallery.querySelector(".wipe-current"),
+      next: gallery.querySelector(".wipe-next img"),
+      label: gallery.parentElement.querySelector(".screw-stage-label"),
+      images: gallery.dataset.images.split(",").map(x => x.trim()),
+      labels: (gallery.dataset.labels || "Input,Restored,Anomaly Score").split(",").map(x => x.trim()),
+      sample: sample + 1
+    }))
   }));
 
   function loadImage(src) {
@@ -1027,70 +1125,66 @@ document.getElementById("year").textContent = new Date().getFullYear();
         resolve(false);
       };
       img.src = src;
-
       if (img.complete && img.naturalWidth > 0) resolve(true);
     });
   }
 
-  async function cycle() {
-    // All three screws move to the same next stage.
-    const nextIndexes = samples.map(
-      sample => (sample.index + 1) % sample.images.length
-    );
-
-    // Wait until all three next images are loaded.
-    const loaded = await Promise.all(
-      samples.map((sample, i) =>
-        loadImage(sample.images[nextIndexes[i]])
-      )
-    );
-
-    if (loaded.some(ok => !ok)) {
-      setTimeout(cycle, pause);
-      return;
-    }
-
-    // Prepare all three images.
-    samples.forEach((sample, i) => {
-      sample.next.src = sample.images[nextIndexes[i]];
-      sample.gallery.classList.remove("animating");
-      void sample.gallery.offsetWidth;
+  function showCategory(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+      slide.setAttribute("aria-hidden", i === index ? "false" : "true");
     });
-
-    // Start all three wipe animations together.
-    requestAnimationFrame(() => {
-      samples.forEach(sample => {
-        sample.gallery.classList.add("animating");
-      });
-    });
-
-    // Update all images and labels after the wipe.
-    setTimeout(() => {
-      samples.forEach((sample, i) => {
-        const nextIndex = nextIndexes[i];
-
-        sample.current.src = sample.images[nextIndex];
-        sample.current.alt =
-          `Screw ${sample.number} ${sample.labels[nextIndex]}`;
-
-        sample.label.textContent = sample.labels[nextIndex];
-
-        sample.gallery.classList.remove("animating");
-        sample.index = nextIndex;
-      });
-
-      setTimeout(cycle, pause);
-    }, duration);
+    if (indicator) indicator.textContent = `Category ${index + 1} / ${slides.length}`;
   }
 
-  // Start only after all initial images are loaded.
-  Promise.all(
-    samples.map(sample => loadImage(sample.images[0]))
-  ).then(loaded => {
+  async function advance() {
+    if (busy) return;
+    busy = true;
+    const category = categories[categoryIndex];
+    const nextStage = (stageIndex + 1) % 3;
+    const loaded = await Promise.all(category.galleries.map(item => loadImage(item.images[nextStage])));
+
     if (loaded.every(Boolean)) {
-      setTimeout(cycle, 1500);
+      category.galleries.forEach(item => {
+        item.next.src = item.images[nextStage];
+        item.gallery.classList.remove("animating");
+        void item.gallery.offsetWidth;
+      });
+
+      requestAnimationFrame(() => {
+        category.galleries.forEach(item => item.gallery.classList.add("animating"));
+      });
+
+      window.setTimeout(() => {
+        category.galleries.forEach(item => {
+          item.current.src = item.images[nextStage];
+          item.current.alt = `Screw ${item.sample} ${item.labels[nextStage]}`;
+          item.label.textContent = item.labels[nextStage];
+          item.gallery.classList.remove("animating");
+        });
+
+        stageIndex = nextStage;
+        if (stageIndex === 0) {
+          categoryIndex = (categoryIndex + 1) % categories.length;
+          showCategory(categoryIndex);
+          window.setTimeout(() => { busy = false; advance(); }, categoryPause);
+        } else {
+          window.setTimeout(() => { busy = false; advance(); }, pause);
+        }
+      }, duration);
+    } else {
+      window.setTimeout(() => { busy = false; advance(); }, pause);
     }
-  });
+  }
+
+  // Preload the first view of every category before starting the loop.
+  Promise.all(categories.flatMap(category => category.galleries.map(item => loadImage(item.images[0]))))
+    .then(results => {
+      if (results.every(Boolean)) {
+        showCategory(0);
+        window.setTimeout(advance, 500);
+      }
+    });
 })();
 
 // REAL: Input -> Restored
